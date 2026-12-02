@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>TubeControl</title>
+<style>
+  :root { color-scheme: dark; }
+  body {
+    margin: 0; width: 290px; padding: 14px 16px 16px;
+    font: 13px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: #181818; color: #eee;
+  }
+  h1 { font-size: 15px; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
+  h1 img { width: 20px; height: 20px; }
+  .speed { background: #222; border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; }
+  .speed-top { display: flex; justify-content: space-between; align-items: baseline; }
+  .speed-top { cursor: pointer; }
+  .speed-head { display: flex; align-items: center; gap: 8px; }
+  #speedBody.off, .speed-val.off { opacity: .4; pointer-events: none; }
+  .speed-val { font-size: 22px; font-weight: 700; color: #ff4e45; }
+  input[type=range] { width: 100%; accent-color: #ff4e45; margin: 8px 0 6px; }
+  .presets { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+  .presets button {
+    flex: 1 0 auto; background: #333; color: #eee; border: 0; border-radius: 6px;
+    padding: 4px 0; min-width: 0; cursor: pointer; font: inherit; font-size: 11.5px;
+  }
+  .presets button:hover { background: #444; }
+  .presets button.on { background: #ff4e45; color: #fff; }
+  label.row {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    padding: 8px 2px; border-top: 1px solid #2c2c2c; cursor: pointer;
+  }
+  label.row small { display: block; color: #999; font-size: 11px; }
+  label.row.sub { padding-left: 14px; }
+  input[type=checkbox] { width: 16px; height: 16px; accent-color: #ff4e45; flex: none; }
+  .sub-block { padding: 2px 2px 8px 14px; transition: opacity .15s; }
+  .sub-block.off { opacity: .4; pointer-events: none; }
+  .sub-title { color: #999; font-size: 11px; margin-bottom: 4px; }
+  label.radio { display: flex; align-items: center; gap: 8px; padding: 3px 0; cursor: pointer; }
+  input[type=radio] { accent-color: #ff4e45; margin: 0; flex: none; }
+  select { background:#333; color:#eee; border:0; border-radius:6px; padding:3px 6px; font:inherit; }
+  .colors { display: flex; align-items: center; gap: 10px; }
+  .color-pick { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+  input[type=color] { width: 28px; height: 22px; padding: 0; border: 1px solid #444; border-radius: 5px; background: none; cursor: pointer; }
+  input[type=color]::-webkit-color-swatch-wrapper { padding: 2px; }
+  input[type=color]::-webkit-color-swatch { border: 0; border-radius: 3px; }
+  .link-btn { margin-left: auto; background: none; border: 0; color: #aaa; font: inherit; font-size: 11px; cursor: pointer; text-decoration: underline; padding: 0; }
+  .link-btn:hover { color: #fff; }
+  header { position: sticky; top: 0; z-index: 5; background: #181818; margin: -14px -16px 6px; padding: 14px 16px 6px; display: flex; align-items: center; justify-content: space-between; }
+  header h1 { margin: 0; }
+  .section { margin-top: 14px; }
+  .section > h2 { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #ff6b63; margin: 0 0 2px; }
+  .section > .row:first-of-type { border-top: 0; }
+  .ch-box { background: #222; border-radius: 10px; padding: 8px 10px; margin: 6px 0 4px; }
+  .ch-now { display: flex; align-items: center; gap: 6px; }
+  .ch-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+  .ch-hint { color: #999; font-size: 11px; }
+  .ch-list { list-style: none; margin: 6px 0 0; padding: 0; max-height: 130px; overflow: auto; }
+  .ch-list li { display: flex; align-items: center; gap: 6px; padding: 3px 0; border-top: 1px solid #2c2c2c; font-size: 12px; }
+  .ch-list li span:first-child { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ch-list .sp { color: #ff6b63; font-weight: 700; }
+  .x-btn { background: none; border: 0; color: #888; cursor: pointer; font-size: 14px; line-height: 1; padding: 2px 4px; border-radius: 4px; }
+  .x-btn:hover { color: #fff; background: #333; }
+  .btn { background: #333; color: #eee; border: 0; border-radius: 6px; padding: 4px 10px; font: inherit; cursor: pointer; }
+  .btn:hover { background: #444; }
+  .btn.primary { background: #ff4e45; color: #fff; }
+  .btn.primary:hover { background: #ff6b63; }
+  .btn-row { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+  .msg { font-size: 11px; color: #999; margin-top: 4px; min-height: 14px; }
+  .msg.err { color: #ff8a80; }
+  .msg.ok { color: #7c7; }
+  .dim-row { display: flex; align-items: center; gap: 8px; padding: 2px 0 4px; transition: opacity .15s; }
+  .dim-row.off { opacity: .4; pointer-events: none; }
+  .dim-row input[type=range] { flex: 1; margin: 0; }
+  .dim-val { width: 34px; text-align: right; font-variant-numeric: tabular-nums; color: #ff6b63; font-weight: 600; }
+  .grid-sel { width: 130px; }
+  .hdr-right { display: flex; align-items: center; gap: 8px; }
+  .icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border: 0; border-radius: 7px; background: #2a2a2a; color: #ccc; cursor: pointer; }
+  .icon-btn:hover { background: #3a3a3a; color: #fff; }
+  #nav { display: none; }
+  .open-btn { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border: 1px solid #3a3a3a; border-radius: 8px; background: #262626; color: #eee; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+  .open-btn:hover { background: #ff4e45; border-color: #ff4e45; color: #fff; }
+  .full-intro { display: none; }
+  body:not(.full) .full-only { display: none !important; }
+  .more-card { display: flex; flex-direction: column; align-items: stretch; gap: 8px; width: 100%; margin-top: 16px; padding: 12px; text-align: left;
+    background: linear-gradient(135deg, #2a1514, #1f1f1f); border: 1px solid #4a2522; border-radius: 12px; color: #eee; font: inherit; cursor: pointer; }
+  .more-card:hover { border-color: #ff4e45; }
+  .more-txt b { display: block; font-size: 13px; }
+  .more-txt small { display: block; color: #aaa; font-size: 11px; margin-top: 2px; }
+  .more-go { align-self: flex-start; background: #ff4e45; color: #fff; font-weight: 600; font-size: 12px; padding: 5px 12px; border-radius: 8px; }
+  .more-card:hover .more-go { background: #ff6b63; }
+  body.full .more-card { display: none; }
+  body.full .full-intro { display: block; max-width: 1400px; margin: 0 auto; padding: 18px 32px 0; color: #aaa; font-size: 14px; box-sizing: border-box; }
+  .saved:empty { display: none; }
+  /* w małym okienku „Zapisano” pod nagłówkiem, żeby nie spychało przycisku */
+  body:not(.full) .saved { position: fixed; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 20;
+    background: #2b2b2b; border: 1px solid #3a3a3a; padding: 4px 12px; border-radius: 999px; box-shadow: 0 4px 14px rgba(0,0,0,.5); }
+
+  /* ===== Tryb pełnego okna ===== */
+  body.full { width: auto; max-width: none; margin: 0; padding: 0; font-size: 14px; background: #0f0f0f; min-height: 100vh; }
+  body.full header { margin: 0; padding: 16px 32px; background: rgba(15,15,15,.92); backdrop-filter: blur(8px); border-bottom: 1px solid #262626; }
+  body.full header h1 { font-size: 18px; }
+  body.full header h1 img { width: 26px; height: 26px; }
+  body.full #openFull { display: none; }
+  body.full .layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 28px; max-width: 1400px; margin: 0 auto; padding: 18px 32px 48px; box-sizing: border-box; }
+  body.full #nav { display: flex; flex-direction: column; gap: 4px; position: sticky; top: 84px; align-self: start; }
+  body.full #nav a { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 10px; color: #bbb; text-decoration: none; font-weight: 500; }
+  body.full #nav a:hover { background: #1f1f1f; color: #fff; }
+  body.full #nav a.on { background: #272727; color: #fff; box-shadow: inset 3px 0 0 #ff4e45; }
+  body.full #nav .dot { width: 8px; height: 8px; border-radius: 50%; background: #ff4e45; opacity: .7; }
+  body.full #sections { columns: 2 440px; column-gap: 20px; }
+  body.full .section { break-inside: avoid; margin: 0 0 20px; background: #181818; border: 1px solid #262626; border-radius: 16px; padding: 18px 20px 14px; }
+  body.full .section > h2 { font-size: 12px; margin-bottom: 8px; }
+  body.full label.row { padding: 10px 2px; }
+  body.full label.row small { font-size: 12px; }
+  body.full select { padding: 5px 8px; }
+  body.full .grid-sel { width: 150px; }
+  body.full .ch-list { max-height: 260px; }
+  body.full #nav .nav-sep { height: 1px; background: #262626; margin: 6px 4px; }
+  body.full.single #sections { columns: auto; max-width: 760px; }
+  .section[hidden] { display: none !important; }
+  @media (max-width: 860px) {
+    body.full .layout { grid-template-columns: 1fr; padding: 16px; }
+    body.full #nav { display: none; }
+  }
+  .reset-box { margin-top: 14px; padding-top: 12px; border-top: 1px solid #2c2c2c; }
+  .reset-box small { display: block; }
+  .btn.danger { background: #3a1f1d; color: #ff8a80; border: 1px solid #5a2a26; }
+  .btn.danger:hover { background: #5a2a26; color: #fff; }
+  .btn.danger.confirm { background: #ff4e45; color: #fff; border-color: #ff4e45; animation: ytcp-pulse 1s ease-in-out infinite; }
+  @keyframes ytcp-pulse { 50% { box-shadow: 0 0 0 4px rgba(255, 78, 69, .25); } }
+  .ch-actions { margin-top: 6px; }
+  .btn.small { padding: 3px 8px; font-size: 11px; }
+  .add-row { display: flex; gap: 6px; margin: 4px 0; }
+  .add-row input { flex: 1; min-width: 0; background: #2a2a2a; border: 1px solid #3a3a3a; color: #eee; border-radius: 6px; padding: 5px 8px; font: inherit; }
+  .add-row input:focus { outline: none; border-color: #ff4e45; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .chip { display: inline-flex; align-items: center; gap: 4px; background: #2a2a2a; border-radius: 999px; padding: 2px 4px 2px 10px; font-size: 12px; }
+  .empty { color: #777; font-size: 12px; padding: 4px 0; }
+  .theme-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; margin-top: 4px; }
+  .presets-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .preset { display: inline-flex; align-items: center; gap: 6px; background: #262626; border: 1px solid #3a3a3a; color: #eee; border-radius: 8px; padding: 4px 8px; font: inherit; font-size: 12px; cursor: pointer; }
+  .preset:hover { border-color: #ff4e45; }
+  .preset .sw { display: inline-flex; border-radius: 4px; overflow: hidden; border: 1px solid #555; }
+  .preset .sw i { width: 10px; height: 14px; display: block; }
+  .ch-manage { display: block; margin: 6px 0 0 !important; text-align: left; }
+  .ch-list li select { padding: 2px 4px; font-size: 12px; }
+  .ch-list li .ch-hint { flex: none; }
+  .ch-saved { max-height: none !important; }
+  body.full .ch-list li { padding: 6px 0; font-size: 13px; }
+  .cgroup { margin-top: 12px; }
+  .cgroup-title { font-size: 11px; font-weight: 700; color: #bbb; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 4px; }
+  .crow { display: flex; align-items: center; gap: 8px; padding: 4px 0; border-top: 1px solid #262626; }
+  .crow:first-of-type { border-top: 0; }
+  .crow .clabel { flex: 1; min-width: 0; }
+  .crow .clabel small { display: block; color: #888; font-size: 11px; }
+  .cswatch { position: relative; width: 46px; height: 24px; border-radius: 6px; border: 1px solid #555; overflow: hidden; cursor: pointer; flex: none;
+    background: repeating-conic-gradient(#3a3a3a 0 25%, #2a2a2a 0 50%) 0 0 / 10px 10px; }
+  .cswatch input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; border: 0; padding: 0; }
+  .cswatch .fill { position: absolute; inset: 0; }
+  .cval { width: 84px; white-space: nowrap; font-family: ui-monospace, Consolas, monospace; font-size: 11px; color: #aaa; text-align: right; flex: none; }
+  .crow .x-btn { visibility: hidden; }
+  .crow.set .x-btn { visibility: visible; }
+  body.full #colorGroups { columns: 2 300px; column-gap: 24px; }
+  body.full .cgroup { break-inside: avoid; }
+
+  /* ===== Wygląd pełnego panelu ===== */
+  .search-wrap { display: none; }
+  body.full .search-wrap { display: block; flex: 1; max-width: 520px; margin: 0 24px; }
+  body.full #search { width: 100%; box-sizing: border-box; background: #1c1c1c; border: 1px solid #333; border-radius: 10px; color: #eee;
+    padding: 9px 14px 9px 36px; font: inherit; font-size: 14px; outline: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23888'%3E%3Cpath d='M10 4a6 6 0 1 0 3.87 10.59l4.27 4.27 1.41-1.41-4.27-4.27A6 6 0 0 0 10 4zm0 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-size: 18px; background-position: 11px center; }
+  body.full #search:focus { border-color: #ff4e45; background-color: #202020; }
+  .no-results { padding: 30px; text-align: center; color: #888; }
+  .srch-hide { display: none !important; }
+  .srch-hit { box-shadow: inset 3px 0 0 #ff4e45; padding-left: 8px !important; border-radius: 4px; }
+  body.searching .sub-block.off:not(.srch-hide) { display: block !important; opacity: .55; pointer-events: auto; }
+
+  /* podopcje: w pełnym panelu rozwijają się dopiero po włączeniu opcji głównej */
+  body.full .sub-block { margin: 2px 0 6px 6px; padding: 8px 12px 8px 14px; border-left: 2px solid #3a2522; border-radius: 0 8px 8px 0; background: #1b1b1b; }
+  body.full .sub-block.off { display: none; }
+  body.full .sub-block:not(.off) { animation: tc-open .18s ease-out; }
+  @keyframes tc-open { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+  /* nagłówki sekcji = przycisk zwijania */
+  body.full .section > h2 { display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; margin: -6px -8px 6px; padding: 6px 8px; border-radius: 8px; }
+  body.full .section > h2:hover { background: #202020; }
+  body.full .section > h2 .chev { margin-left: auto; color: #777; font-size: 18px; line-height: 1; transform: rotate(90deg); transition: transform .2s; }
+  body.full .section.collapsed:not(.force-open) > h2 .chev { transform: rotate(0deg); }
+  body.full .section.collapsed:not(.force-open) > :not(h2) { display: none !important; }
+  body.full .section.collapsed:not(.force-open) { padding-bottom: 12px; }
+  body.full .section.collapsed:not(.force-open) > h2 { margin-bottom: -4px; }
+  .hbadge, .badge { background: #ff4e45; color: #fff; border-radius: 999px; padding: 1px 8px; font-size: 10.5px; font-weight: 700; letter-spacing: 0; text-transform: none; }
+  .hbadge[hidden], .badge[hidden] { display: none; }
+  body.full.single .section > h2 { cursor: default; }
+  body.full.single .section > h2 .chev { display: none; }
+
+  /* rozwijane grupy w długich sekcjach */
+  details.grp { border: 1px solid #2a2a2a; border-radius: 10px; margin-top: 8px; background: #1c1c1c; overflow: hidden; }
+  details.grp > summary { list-style: none; cursor: pointer; padding: 9px 12px; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 13px; user-select: none; }
+  details.grp > summary::-webkit-details-marker { display: none; }
+  details.grp > summary:hover { background: #222; }
+  details.grp .grp-meta { color: #777; font-weight: 400; font-size: 11px; }
+  details.grp .chev { margin-left: auto; color: #777; font-size: 18px; line-height: 1; transition: transform .2s; }
+  details.grp[open] > summary .chev { transform: rotate(90deg); }
+  details.grp > .grp-body { padding: 2px 12px 10px; border-top: 1px solid #262626; }
+  details.grp[open] > .grp-body { animation: tc-open .18s ease-out; }
+  details.grp label.radio { padding: 5px 0; }
+  body.full #colorGroups { columns: auto; }
+  #colorGroups .cgroup-title { display: none; }
+
+  /* menu boczne: liczniki i narzędzia */
+  #nav a { position: relative; }
+  .nbadge { margin-left: auto; min-width: 18px; text-align: center; background: #3a2522; color: #ff8a80; border-radius: 999px; padding: 0 6px; font-size: 11px; font-weight: 700; }
+  .nbadge[hidden] { display: none; }
+  body.full #nav .nav-tools { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 14px 12px 4px; }
+  body.full #nav .nav-tools .link-btn { margin: 0; }
+  body.full #nav .nav-hint { color: #666; font-size: 11px; margin: 4px 12px; }
+  .lang-sel { width: 46px; height: 28px; padding: 0 2px; border: 1px solid #3a3a3a; border-radius: 8px; background: #262626; color: #eee; font-size: 12px; cursor: pointer; }
+  body.full .lang-sel { width: auto; padding: 0 8px; }
+  .lang-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; color: #aaa; font-size: 12px; }
+  .lang-row .lang-sel { width: auto; flex: 0 0 auto; padding: 0 8px; }
+  body.full .lang-row { display: none; }
+  .open-btn { max-width: 150px; overflow: hidden; text-overflow: ellipsis; }
+  .saved { color: #7c7; font-size: 11px; }
+
+  /* ================================================================
+     SYSTEM WYGLĄDU (tokeny) – kontrast ≥ 4.5:1, jeden zestaw kolorów
+     ================================================================ */
+  :root {
+    --bg: #0f0f11; --surface: #18181b; --surface-2: #202025; --surface-3: #2a2a30;
+    --border: #2c2c33; --border-strong: #3d3d46;
+    --text: #ececf1; --text-2: #b4b4bf; --text-3: #9a9aa6;
+    --accent: #ff4e45; --accent-text: #ff6b63; --accent-strong: #d42f26; --accent-strong-hover: #e0362d;
+    --accent-soft: rgba(255, 78, 69, .14); --accent-line: rgba(255, 78, 69, .45);
+    --ok: #4ade80; --err: #ff8a80;
+    --r-lg: 14px; --r: 10px; --r-sm: 8px;
+    --focus: 0 0 0 2px var(--bg), 0 0 0 4px #ff8a80;
+    --t-fast: .15s; --t: .2s;
+  }
+  body { background: var(--surface); color: var(--text); font-size: 13.5px; }
+  body.full { background: var(--bg); font-size: 14.5px; }
+  small, .ch-hint, label.row small, .sub-title, .msg, .grp-meta, .nav-hint, .cval, .crow .clabel small { font-size: 12px !important; }
+  label.row small, .ch-hint, .crow .clabel small, .nav-hint, .grp-meta, .empty { color: var(--text-3) !important; }
+  .sub-title { color: var(--text-2) !important; font-weight: 600; }
+  .section > h2, .section > h2 span:first-child { color: var(--accent-text); }
+
+  /* fokus z klawiatury – zawsze widoczny */
+  :where(button, a, select, input, summary, [tabindex]):focus-visible { outline: none !important; box-shadow: var(--focus) !important; border-radius: var(--r-sm); }
+
+  /* przełączniki zamiast zwykłych pól wyboru (nadal <input type=checkbox>) */
+  input[type=checkbox] {
+    appearance: none; -webkit-appearance: none; flex: none; position: relative; cursor: pointer;
+    width: 38px; height: 22px; margin: 0; border-radius: 999px;
+    background: var(--surface-3); border: 1px solid var(--border-strong);
+    transition: background var(--t), border-color var(--t);
+  }
+  input[type=checkbox]::after {
+    content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%;
+    background: #c9c9d1; box-shadow: 0 1px 3px rgba(0,0,0,.4); transition: transform var(--t), background var(--t);
+  }
+  input[type=checkbox]:checked { background: var(--accent-strong); border-color: var(--accent-strong); }
+  input[type=checkbox]:checked::after { transform: translateX(16px); background: #fff; }
+  input[type=checkbox]:hover:not(:checked) { border-color: #55555f; }
+  .speed-head input[type=checkbox] { width: 34px; height: 20px; }
+  .speed-head input[type=checkbox]::after { width: 14px; height: 14px; }
+  .speed-head input[type=checkbox]:checked::after { transform: translateX(14px); }
+
+  /* radio */
+  input[type=radio] { appearance: none; -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--border-strong); background: var(--surface-2); display: grid; place-content: center; cursor: pointer; transition: border-color var(--t-fast); }
+  input[type=radio]::before { content: ""; width: 8px; height: 8px; border-radius: 50%; transform: scale(0); background: var(--accent); transition: transform var(--t-fast); }
+  input[type=radio]:checked { border-color: var(--accent); }
+  input[type=radio]:checked::before { transform: scale(1); }
+
+  /* listy wyboru */
+  select, .lang-sel {
+    appearance: none; -webkit-appearance: none; height: 32px; line-height: 30px; padding: 0 30px 0 10px !important;
+    background: var(--surface-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23b4b4bf'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E") no-repeat right 6px center / 18px;
+    border: 1px solid var(--border-strong) !important; border-radius: var(--r-sm) !important; color: var(--text) !important;
+    font: inherit; font-size: 13px; cursor: pointer; transition: border-color var(--t-fast), background-color var(--t-fast);
+  }
+  select:hover { border-color: #55555f !important; }
+  select option { background: #1f1f24; color: var(--text); }
+  .lang-row .lang-sel { min-width: 150px; }
+
+  /* suwaki */
+  input[type=range] { -webkit-appearance: none; appearance: none; height: 22px; background: transparent; cursor: pointer; }
+  input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 999px; background: linear-gradient(var(--accent), var(--accent)) 0 / var(--fill, 50%) 100% no-repeat, var(--surface-3); }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; margin-top: -6px; border-radius: 50%; background: #fff; border: 3px solid var(--accent); box-shadow: 0 1px 4px rgba(0,0,0,.5); transition: transform var(--t-fast); }
+  input[type=range]:hover::-webkit-slider-thumb { transform: scale(1.12); }
+
+  /* przyciski */
+  .btn { min-height: 32px; padding: 0 14px; border-radius: var(--r-sm); background: var(--surface-3); color: var(--text); border: 1px solid var(--border-strong); font-weight: 600; transition: background var(--t-fast), border-color var(--t-fast); display: inline-flex; align-items: center; gap: 6px; }
+  .btn:hover { background: #33333a; }
+  .btn.primary, .more-go { background: var(--accent-strong) !important; border-color: var(--accent-strong) !important; color: #fff !important; }
+  .btn.primary:hover, .more-card:hover .more-go { background: var(--accent-strong-hover) !important; }
+  .btn.small { min-height: 28px; padding: 0 10px; font-size: 12px; }
+  .btn.danger { background: rgba(212, 47, 38, .12); color: var(--err); border-color: rgba(212, 47, 38, .45); }
+  .btn.danger:hover { background: rgba(212, 47, 38, .22); color: #fff; }
+  .btn.danger.confirm { background: var(--accent-strong); color: #fff; }
+  .x-btn { width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: var(--r-sm); color: var(--text-3); font-size: 15px; flex: none; transition: background var(--t-fast), color var(--t-fast); }
+  .x-btn:hover { background: var(--surface-3); color: var(--text); }
+  .link-btn { color: var(--text-2); font-size: 12.5px; text-underline-offset: 3px; }
+  .link-btn:hover { color: var(--text); }
+  .open-btn { height: 32px; background: var(--surface-2); border-color: var(--border-strong); }
+  .open-btn:hover { background: var(--accent-strong); border-color: var(--accent-strong); }
+  .preset { min-height: 32px; border-radius: var(--r-sm); background: var(--surface-2); border-color: var(--border-strong); transition: border-color var(--t-fast), background var(--t-fast); }
+  .preset:hover { background: var(--surface-3); border-color: var(--accent-line); }
+  .presets button { min-height: 28px; border-radius: 7px; background: var(--surface-3); color: var(--text-2); transition: background var(--t-fast), color var(--t-fast); }
+  .presets button:hover { color: var(--text); background: #33333a; }
+  .presets button.on { background: var(--accent-strong); color: #fff; }
+
+  /* pola tekstowe */
+  .add-row input, #search { background-color: var(--surface-2) !important; border: 1px solid var(--border-strong) !important; border-radius: var(--r-sm) !important; color: var(--text) !important; min-height: 34px; }
+  .add-row input::placeholder, #search::placeholder { color: var(--text-3); }
+  .add-row input:focus, #search:focus { border-color: var(--accent-line) !important; }
+
+  /* wiersze */
+  label.row { border-top-color: var(--border) !important; padding: 11px 2px !important; gap: 14px; }
+  label.row > span:first-child { line-height: 1.35; }
+  label.row:hover > span:first-child { color: #fff; }
+  label.radio { min-height: 32px; gap: 12px; }
+
+  /* karty */
+  .speed, .ch-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r); }
+  body.full .section { background: var(--surface); border-color: var(--border); border-radius: var(--r-lg); padding: 18px 20px 16px; box-shadow: 0 1px 0 rgba(255,255,255,.02) inset, 0 6px 20px rgba(0,0,0,.25); }
+  body.full .sub-block { background: var(--surface-2); border-left-color: var(--accent-line); }
+  details.grp { background: var(--surface-2); border-color: var(--border); border-radius: var(--r); }
+  details.grp > summary { min-height: 40px; box-sizing: border-box; }
+  details.grp > summary:hover { background: var(--surface-3); }
+  details.grp > .grp-body { border-top-color: var(--border); }
+  .hbadge, .badge { background: var(--accent-soft); color: var(--accent-text); border: 1px solid var(--accent-line); }
+  .more-card { background: linear-gradient(135deg, rgba(212,47,38,.16), var(--surface-2)); border-color: var(--accent-line); border-radius: var(--r); }
+  .more-txt small { color: var(--text-2) !important; }
+  .crow { border-top-color: var(--border); min-height: 40px; }
+  .cswatch { border-color: var(--border-strong); border-radius: 7px; }
+  .cval { color: var(--text-2); }
+
+  /* nagłówek i menu boczne */
+  header { background: var(--surface) !important; }
+  body.full header { background: rgba(15,15,17,.9) !important; border-bottom-color: var(--border) !important; }
+  body.full .full-intro { color: var(--text-2); }
+  body.full #nav a { min-height: 40px; box-sizing: border-box; color: var(--text-2); gap: 12px; transition: background var(--t-fast), color var(--t-fast); }
+  body.full #nav a:hover { background: var(--surface); color: var(--text); }
+  body.full #nav a.on { background: var(--surface-2); color: var(--text); box-shadow: inset 3px 0 0 var(--accent); }
+  body.full #nav .dot { display: none; }
+  .nav-ico { width: 18px; height: 18px; flex: none; color: var(--text-3); }
+  #nav a.on .nav-ico, #nav a:hover .nav-ico { color: var(--accent-text); }
+  .nbadge { background: var(--accent-soft); color: var(--accent-text); }
+  body.full #nav .nav-sep { background: var(--border); }
+  .ico { width: 16px; height: 16px; flex: none; vertical-align: -3px; }
+  .saved { color: var(--ok) !important; }
+  .msg.ok { color: var(--ok); } .msg.err { color: var(--err); }
+
+  .chev { color: var(--text-3) !important; }
+  body.full .layout { grid-template-columns: 250px minmax(0, 1fr) !important; }
+  body.full #nav a > span:not(.nbadge):not(.dot) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .lang-row > span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; color: var(--text-2); }
+  .lang-row .lang-sel { min-width: 0 !important; max-width: 190px; flex: 1 1 auto; text-overflow: ellipsis; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <h1><img src="icons/icon48.png" alt="">TubeControl <span id="ver" style="font-weight:400;color:#999;font-size:12px"></span></h1>
+    <div class="search-wrap"><input type="search" id="search" placeholder="Szukaj ustawienia… (np. czat, kolor, shorts)" autocomplete="off"></div>
+    <span class="hdr-right">
+      <span class="saved" id="saved"></span>
+      <select id="uiLang" class="lang-sel" title="Język interfejsu wtyczki i tekstów, które dodaje na YouTube"></select>
+      <button type="button" class="open-btn" id="openFull" title="Otwiera wszystkie ustawienia wtyczki w nowej karcie przeglądarki">
+        <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3zM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg>
+        Pełne ustawienia
+      </button>
+    </span>
+  </header>
+  <p class="full-intro">Wszystkie ustawienia wtyczki w jednym miejscu. Zmiany zapisują się od razu i działają na otwartych kartach YouTube – nie trzeba nic odświeżać.</p>
+
+  <div class="layout">
+  <nav id="nav"></nav>
+  <main id="sections">
+
+  <div class="section" id="sec-play">
+    <h2>Odtwarzanie</h2>
+    <div class="speed">
+      <label class="speed-top">
+        <span class="speed-head"><input type="checkbox" id="speedEnabled"> Domyślna prędkość</span>
+        <span class="speed-val" id="speedVal">1.5×</span>
+      </label>
+      <div id="speedBody">
+      <input type="range" id="speed" min="0.25" max="4" step="0.05">
+      <div class="presets" id="presets"></div>
+      </div>
+    </div>
+
+    <div class="ch-box">
+      <div class="ch-hint" style="margin-bottom:4px">Prędkość dla kanału (ma pierwszeństwo)</div>
+      <div class="ch-now" id="chNow">
+        <span class="ch-name" id="chName">—</span>
+        <select id="chSpeed"></select>
+        <button type="button" class="btn primary" id="chSave">Zapisz</button>
+      </div>
+      <div class="ch-actions" id="chActions">
+        <button type="button" class="btn danger small" id="chBlock" title="Filmy z tego kanału znikną z całego YouTube"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2a8 8 0 0 1 6.32 12.9L7.1 5.68A7.96 7.96 0 0 1 12 4zM4 12c0-1.85.63-3.55 1.68-4.9L16.9 18.32A8 8 0 0 1 4 12z"/></svg><span id="chBlockLabel">Zablokuj ten kanał</span></button>
+      </div>
+      <div class="ch-hint" id="chHint">Otwórz film na YouTube, żeby szybko ustawić prędkość dla jego kanału.</div>
+      <button type="button" class="link-btn ch-manage" id="chManage">Wszystkie kanały i dodawanie ręczne →</button>
+    </div>
+
+    <label class="row">
+      <span>Domyślna jakość
+        <small>Gdy brak – najbliższa niższa</small></span>
+      <select id="quality">
+        <option value="auto">Nie zmieniaj</option>
+        <option value="highest">Najwyższa</option>
+        <option value="2160">2160p (4K)</option>
+        <option value="1440">1440p</option>
+        <option value="1080">1080p</option>
+        <option value="720">720p</option>
+        <option value="480">480p</option>
+        <option value="360">360p</option>
+      </select>
+    </label>
+
+    <label class="row">
+      <span>Blokuj autostart nowych filmów
+        <small id="blockHint">Działa na filmy otwarte w nowej karcie.<br>Wyjątki: playlista i autoodtwarzanie</small></span>
+      <input type="checkbox" id="blockAutoplay">
+    </label>
+    <div class="full-only sub-block" id="blockBlock">
+      <label class="radio" style="justify-content:space-between">
+        <span>Zakres</span>
+        <select id="blockScope">
+          <option value="newtab">Tylko nowe karty</option>
+          <option value="all">Też klikane na YouTube</option>
+        </select>
+      </label>
+      <label class="radio" style="justify-content:space-between">
+        <span>Przyciemnij zatrzymany film</span>
+        <input type="checkbox" id="startDim">
+      </label>
+      <div class="dim-row" id="dimRow">
+        <input type="range" id="startDimLevel" min="10" max="90" step="5">
+        <span id="dimVal" class="dim-val">40%</span>
+      </div>
+    </div>
+
+    <label class="row full-only">
+      <span>Pauza po przełączeniu karty
+        <small>Film zatrzymuje się, gdy przejdziesz do innej karty</small></span>
+      <input type="checkbox" id="pauseOnHide">
+    </label>
+    <div class="full-only sub-block" id="hideBlock">
+      <label class="radio" style="justify-content:space-between">
+        <span>Wznów po powrocie do karty</span>
+        <input type="checkbox" id="resumeOnReturn">
+      </label>
+      <label class="radio" style="justify-content:space-between">
+        <span>Też gdy przejdziesz do innego programu</span>
+        <input type="checkbox" id="pauseOnBlur">
+      </label>
+    </div>
+
+    <label class="row full-only">
+      <span>Jeden film naraz
+        <small>Gdy włączysz film w innej karcie, poprzedni się zatrzymuje</small></span>
+      <input type="checkbox" id="singlePlayback">
+    </label>
+    <div class="full-only sub-block" id="singleBlock">
+      <div class="sub-title">Nowo otwarty film, gdy inny już gra:</div>
+      <label class="radio">
+        <input type="radio" name="newVideoMode" value="play">
+        <span>Startuje od razu, a poprzedni się zatrzymuje</span>
+      </label>
+      <label class="radio">
+        <input type="radio" name="newVideoMode" value="wait">
+        <span>Czeka, aż sam klikniesz „Odtwórz” – dopiero wtedy poprzedni się zatrzymuje</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="full-only section" id="sec-chan">
+    <h2>Prędkość kanałów</h2>
+    <div class="ch-hint">Filmy z tych kanałów zawsze startują z ustawioną prędkością – nawet gdy „Domyślna prędkość” jest wyłączona.</div>
+
+    <div class="sub-title" style="margin-top:12px">Kanały z otwartych kart YouTube</div>
+    <ul class="ch-list" id="chOpenList"></ul>
+    <button type="button" class="link-btn" id="chRefresh" style="margin-left:0">↻ Odśwież listę</button>
+
+    <div class="sub-title" style="margin-top:12px">Dodaj ręcznie</div>
+    <div class="add-row">
+      <input type="text" id="chAddInput" placeholder="@nazwa_kanału albo nazwa kanału">
+      <select id="chAddSpeed"></select>
+      <button type="button" class="btn primary" id="chAddBtn">Dodaj</button>
+    </div>
+
+    <div class="sub-title" style="margin-top:12px">Zapisane kanały</div>
+    <ul class="ch-list ch-saved" id="chList"></ul>
+  </div>
+
+  <div class="section" id="sec-view">
+    <h2>Widok</h2>
+    <label class="row">
+      <span>Zawsze tryb kinowy</span>
+      <input type="checkbox" id="theater">
+    </label>
+
+    <label class="row">
+      <span>Powiększony tryb kinowy
+        <small>Film na całą wysokość okna</small></span>
+      <input type="checkbox" id="bigTheater">
+    </label>
+    <div class="full-only sub-block" id="mhBlock">
+      <div class="sub-title">Górny pasek</div>
+      <label class="radio">
+        <input type="radio" name="mastheadMode" value="scroll">
+        <span>Nad ekranem – przewiń w górę, żeby zobaczyć</span>
+      </label>
+      <label class="radio">
+        <input type="radio" name="mastheadMode" value="hover">
+        <span>Wysuwany – najedź myszką na górną krawędź</span>
+      </label>
+    </div>
+
+    <label class="row full-only">
+      <span>Przycisk na pasku odtwarzacza
+        <small>Obok ustawień – ustawia film na cały ekran</small></span>
+      <input type="checkbox" id="playerButton">
+    </label>
+
+    <label class="row">
+      <span>Przy przewijaniu w dół
+        <small>Co pokazać, gdy film zniknie z ekranu</small></span>
+      <select id="scrollMode">
+        <option value="mini">Miniodtwarzacz</option>
+        <option value="button">Przycisk „Film”</option>
+        <option value="off">Nic</option>
+      </select>
+    </label>
+    <div class="full-only sub-block" id="miniBlock">
+      <label class="radio" style="justify-content:space-between">
+        <span>Rozmiar okienka</span>
+        <select id="miniSize">
+          <option value="320">Mały</option>
+          <option value="400">Mały+</option>
+          <option value="480">Średni</option>
+          <option value="560">Średni+</option>
+          <option value="640">Duży</option>
+        </select>
+      </label>
+      <label class="radio" style="justify-content:space-between">
+        <span>Położenie</span>
+        <select id="miniPos">
+          <option value="tr">Prawy górny róg</option>
+          <option value="tl">Lewy górny róg</option>
+          <option value="br">Prawy dolny róg</option>
+          <option value="bl">Lewy dolny róg</option>
+        </select>
+      </label>
+    </div>
+
+  </div>
+
+  <div class="section" id="sec-live">
+    <h2>Transmisje na żywo</h2>
+    <label class="row">
+      <span>Układ jak na Twitchu
+        <small>Czat przypięty z boku, bez lewego menu – jak na Twitchu</small></span>
+      <input type="checkbox" id="liveLayout">
+    </label>
+    <div class="full-only sub-block" id="liveBlock">
+      <div class="sub-title">Układ</div>
+      <label class="radio" style="justify-content:space-between">
+        <span>Tryb</span>
+        <select id="liveMode">
+          <option value="normal">Zwykły – opis i proponowane pod filmem</option>
+          <option value="theater">Teatr – film na całą wysokość</option>
+        </select>
+      </label>
+      <label class="radio" style="justify-content:space-between">
+        <span>Ukryj górny pasek YouTube (w trybie teatru)</span>
+        <input type="checkbox" id="liveHideMasthead">
+      </label>
+      <div class="sub-title" style="margin-top:10px">Czat</div>
+      <label class="radio" style="justify-content:space-between">
+        <span>Domyślny czat</span>
+        <select id="liveChatDefault">
+          <option value="top">Najlepsze wiadomości (Top chat)</option>
+          <option value="live">Wszystkie na żywo (Live chat)</option>
+        </select>
+      </label>
+      <label class="radio" style="justify-content:space-between">
+        <span>Szerokość czatu</span>
+        <span class="dim-row" style="flex:0 0 220px;padding:0"><input type="range" id="liveChatWidth" min="260" max="520" step="10"><span id="liveChatWidthVal" class="dim-val" style="width:48px">340px</span></span>
+      </label>
+      <label class="radio" style="justify-content:space-between">
+        <span>Strona czatu</span>
+        <select id="liveChatSide">
+          <option value="right">Po prawej (jak na Twitchu)</option>
+          <option value="left">Po lewej</option>
+        </select>
+      </label>
+      <div class="ch-hint">Na pasku odtwarzacza jest przycisk przełączania trybu zwykły ⇄ teatr, a przy czacie przycisk do jego zwinięcia – jak na Twitchu.</div>
+    </div>
+
+    <label class="row full-only">
+      <span>Ukryj czat na żywo całkowicie
+        <small>Działa też bez układu jak na Twitchu</small></span>
+      <input type="checkbox" id="hideChat">
+    </label>
+  </div>
+
+  <div class="section" id="sec-thumb">
+    <h2>Łapki</h2>
+    <label class="row">
+      <span>Pokazuj łapki w dół
+        <small>Szacunkowe dane z Return YouTube Dislike</small></span>
+      <input type="checkbox" id="showDislikes">
+    </label>
+    <label class="row full-only">
+      <span>Kolory łapek
+        <small>Własne kolory łapki w górę i w dół</small></span>
+      <input type="checkbox" id="likeColors">
+    </label>
+    <div class="full-only sub-block" id="colorBlock">
+      <div class="colors">
+        <label class="color-pick"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 21h4V9H2v12zm20-11a2 2 0 0 0-2-2h-6.3l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L13.17 1 6.59 7.59C6.22 7.95 6 8.45 6 9v10a2 2 0 0 0 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg> <span>W górę</span></span><input type="color" id="likeColor"></label>
+        <label class="color-pick"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22 3h-4v12h4V3zM2 14a2 2 0 0 0 2 2h6.3l-.95 4.57-.03.32c0 .41.17.79.44 1.06L10.83 23l6.58-6.59c.37-.36.59-.86.59-1.41V5a2 2 0 0 0-2-2H7c-.83 0-1.54.5-1.84 1.22L2.14 11.27c-.09.23-.14.47-.14.73v2z"/></svg> <span>W dół</span></span><input type="color" id="dislikeColor"></label>
+        <button type="button" id="resetColors" class="link-btn">Domyślne</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="full-only section" id="sec-info">
+    <h2>Komentarze i informacje</h2>
+    <label class="row">
+      <span>Komentarze od najnowszych
+        <small>Sortowanie przełącza się samo po wczytaniu komentarzy</small></span>
+      <input type="checkbox" id="commentsNewest">
+    </label>
+    <label class="row">
+      <span>Dokładna data publikacji
+        <small>Pod tytułem filmu, obok „x tygodni temu”</small></span>
+      <input type="checkbox" id="exactDate">
+    </label>
+    <div class="sub-block" id="dateBlock">
+      <label class="radio" style="justify-content:space-between">
+        <span>Format</span>
+        <select id="exactDateFormat">
+          <option value="datetime">23.10.2026, 18:00</option>
+          <option value="date">23.10.2026</option>
+          <option value="long">23 października 2026 18:00</option>
+        </select>
+      </label>
+    </div>
+  </div>
+
+  <div class="full-only section" id="sec-black">
+    <h2>Czarna lista</h2>
+    <div class="ch-hint">Filmy z tych kanałów i ze słowami w tytule znikają z głównej, wyszukiwania, subskrypcji i proponowanych. Na stronie samego kanału nadal je zobaczysz.</div>
+    <div class="sub-title" style="margin-top:10px">Kanały</div>
+    <div class="add-row">
+      <input type="text" id="blkChInput" placeholder="@nazwa_kanału albo nazwa">
+      <button type="button" class="btn" id="blkChAdd">Dodaj</button>
+    </div>
+    <ul class="ch-list" id="blkChList"></ul>
+    <div class="sub-title" style="margin-top:10px">Słowa w tytule</div>
+    <div class="add-row">
+      <input type="text" id="blkWordInput" placeholder="np. reakcja, drama">
+      <button type="button" class="btn" id="blkWordAdd">Dodaj</button>
+    </div>
+    <div class="chips" id="blkWordList"></div>
+  </div>
+
+  <div class="full-only section" id="sec-theme">
+    <h2>Kolory YouTube</h2>
+    <label class="row">
+      <span>Własne kolory
+        <small>Każdy element osobno. Kolor bez ustawienia zostaje taki jak na YouTube.</small></span>
+      <input type="checkbox" id="themeEnabled">
+    </label>
+    <div class="sub-title" style="margin-top:6px">Gotowe zestawy (kliknięcie od razu je włącza)</div>
+    <div class="presets-row" id="themePresets"></div>
+    <div class="sub-block" id="themeBlock">
+      <div id="colorGroups"></div>
+      <div class="btn-row">
+        <button type="button" class="btn small" id="colorsClear">Wyczyść wszystkie kolory</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="full-only section" id="sec-grid">
+    <h2>Układ siatki</h2>
+    <div class="sub-title" style="margin-top:4px">Strona główna</div>
+    <label class="radio" style="justify-content:space-between"><span>Filmy</span><select id="gridHomeVideos" class="grid-sel"><option value="0">Jak YouTube</option><option value="2">2 w rzędzie</option><option value="3">3 w rzędzie</option><option value="4">4 w rzędzie</option><option value="5">5 w rzędzie</option><option value="6">6 w rzędzie</option><option value="7">7 w rzędzie</option><option value="8">8 w rzędzie</option></select></label>
+    <label class="radio" style="justify-content:space-between"><span>Shorts</span><select id="gridHomeShorts" class="grid-sel"><option value="0">Jak YouTube</option><option value="2">2 w rzędzie</option><option value="3">3 w rzędzie</option><option value="4">4 w rzędzie</option><option value="5">5 w rzędzie</option><option value="6">6 w rzędzie</option><option value="7">7 w rzędzie</option><option value="8">8 w rzędzie</option><option value="9">9 w rzędzie</option><option value="10">10 w rzędzie</option></select></label>
+    <label class="radio" style="justify-content:space-between"><span>Gry (Playables)</span><select id="gridHomeGames" class="grid-sel"><option value="0">Jak YouTube</option><option value="2">2 w rzędzie</option><option value="3">3 w rzędzie</option><option value="4">4 w rzędzie</option><option value="5">5 w rzędzie</option><option value="6">6 w rzędzie</option><option value="7">7 w rzędzie</option><option value="8">8 w rzędzie</option><option value="9">9 w rzędzie</option><option value="10">10 w rzędzie</option></select></label>
+    <div class="sub-title" style="margin-top:8px">Kanały</div>
+    <label class="radio" style="justify-content:space-between"><span>Zakładka „Filmy”</span><select id="gridChannelVideos" class="grid-sel"><option value="0">Jak YouTube</option><option value="2">2 w rzędzie</option><option value="3">3 w rzędzie</option><option value="4">4 w rzędzie</option><option value="5">5 w rzędzie</option><option value="6">6 w rzędzie</option><option value="7">7 w rzędzie</option><option value="8">8 w rzędzie</option></select></label>
+    <label class="radio" style="justify-content:space-between"><span>Zakładka „Shorts”</span><select id="gridChannelShorts" class="grid-sel"><option value="0">Jak YouTube</option><option value="2">2 w rzędzie</option><option value="3">3 w rzędzie</option><option value="4">4 w rzędzie</option><option value="5">5 w rzędzie</option><option value="6">6 w rzędzie</option><option value="7">7 w rzędzie</option><option value="8">8 w rzędzie</option><option value="9">9 w rzędzie</option><option value="10">10 w rzędzie</option></select></label>
+  </div>
+
+  <div class="full-only section" id="sec-hide">
+    <h2>Ukrywanie</h2>
+    <div class="sub-title" style="margin-top:4px">Shorts</div>
+    <label class="radio" style="justify-content:space-between"><span>Na głównej i w subskrypcjach</span><input type="checkbox" id="hideShortsHome"></label>
+    <label class="radio" style="justify-content:space-between"><span>W wynikach wyszukiwania</span><input type="checkbox" id="hideShortsSearch"></label>
+    <label class="radio" style="justify-content:space-between"><span>W proponowanych pod filmem</span><input type="checkbox" id="hideShortsWatch"></label>
+    <label class="radio" style="justify-content:space-between"><span>W menu bocznym</span><input type="checkbox" id="hideShortsMenu"></label>
+    <div class="sub-title" style="margin-top:8px">Gry</div>
+    <label class="radio" style="justify-content:space-between"><span>Gry (YouTube Playables) na głównej i w menu</span><input type="checkbox" id="hideGames"></label>
+    <div class="sub-title" style="margin-top:8px">Na stronie filmu</div>
+    <label class="radio" style="justify-content:space-between"><span>Komentarze</span><input type="checkbox" id="hideComments"></label>
+    <label class="radio" style="justify-content:space-between"><span>Proponowane filmy</span><input type="checkbox" id="hideRelated"></label>
+    <label class="radio" style="justify-content:space-between"><span>Ekrany końcowe na filmie</span><input type="checkbox" id="hideEndCards"></label>
+    <label class="radio" style="justify-content:space-between"><span>Sklep i merch twórcy</span><input type="checkbox" id="hideMerch"></label>
+    <div class="sub-title" style="margin-top:8px">Przyciski pod filmem</div>
+    <label class="radio" style="justify-content:space-between"><span>Udostępnij</span><input type="checkbox" id="hideBtnShare"></label>
+    <label class="radio" style="justify-content:space-between"><span>Zapisz</span><input type="checkbox" id="hideBtnSave"></label>
+    <label class="radio" style="justify-content:space-between"><span>Klip</span><input type="checkbox" id="hideBtnClip"></label>
+    <label class="radio" style="justify-content:space-between"><span>Pobierz</span><input type="checkbox" id="hideBtnDownload"></label>
+    <label class="radio" style="justify-content:space-between"><span>Podziękowania (Thanks)</span><input type="checkbox" id="hideBtnThanks"></label>
+    <label class="radio" style="justify-content:space-between"><span>Hype</span><input type="checkbox" id="hideBtnHype"></label>
+    <div class="sub-title" style="margin-top:8px">Strona główna</div>
+    <label class="radio" style="justify-content:space-between"><span>Filtry tematów nad filmami</span><input type="checkbox" id="hideChips"></label>
+
+  </div>
+
+  <div class="full-only section" id="sec-save">
+    <h2>Kopia i reset ustawień</h2>
+    <div class="btn-row">
+      <button type="button" class="btn" id="exportBtn">Eksportuj do pliku</button>
+      <button type="button" class="btn" id="importBtn">Importuj z pliku</button>
+      <input type="file" id="importFile" accept=".json,application/json" hidden>
+    </div>
+    <div class="msg" id="ioMsg"></div>
+
+    <div class="reset-box">
+      <div class="sub-title">Przywracanie ustawień domyślnych</div>
+      <small class="ch-hint">Wyłącza wszystkie opcje i ustawia wartości jak po instalacji. Zmiana działa od razu na kartach YouTube.</small>
+      <label class="radio" style="margin-top:6px"><input type="checkbox" id="resetKeepChannels" checked> <span>Zostaw zapisane prędkości kanałów</span></label>
+      <div class="btn-row">
+        <button type="button" class="btn danger" id="resetBtn">Przywróć domyślne</button>
+      </div>
+      <div class="msg" id="resetMsg"></div>
+    </div>
+  </div>
+
+  </main>
+  </div>
+
+  <button type="button" class="more-card" id="openFull2">
+    <span class="more-txt">
+      <b>Więcej opcji w pełnych ustawieniach</b>
+      <small>Pauza przy zmianie karty, jeden film naraz, czarna lista, ukrywanie elementów, kolory YouTube, komentarze od najnowszych, dokładna data, układ siatki, kopia i reset…</small>
+    </span>
+    <span class="more-go">Otwórz w nowej karcie ↗</span>
+  </button>
+  <label class="lang-row" id="langRow"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.93 6h-2.95a15.6 15.6 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.93 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14a7.8 7.8 0 0 1 0-4h3.38a16.5 16.5 0 0 0 0 4H4.26zm.81 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.99 7.99 0 0 1 5.07 16zm2.95-8H5.07a7.99 7.99 0 0 1 4.33-3.56A15.6 15.6 0 0 0 8.02 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66a14.7 14.7 0 0 1 0-4h4.68a14.7 14.7 0 0 1 0 4zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56zM16.36 14a16.5 16.5 0 0 0 0-4h3.38a7.8 7.8 0 0 1 0 4h-3.38z"/></svg> <span>Język</span></span></label>
+
+  <script src="i18n.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

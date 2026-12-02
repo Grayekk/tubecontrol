@@ -1,0 +1,11 @@
+# Paczki i pliki tymczasowe
+*.zip
+*.crx
+*.pem
+dist/
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+.claude/

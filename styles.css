@@ -1,0 +1,969 @@
+/* ===== Powiększony tryb kinowy: aktywny tylko gdy <html ytcp-big> ===== */
+
+/* Górny pasek przestaje być przyklejony – jest zwykłym elementem na górze strony.
+   Strona po otwarciu filmu przewija się tak, że pasek jest tuż nad krawędzią ekranu;
+   żeby go zobaczyć, wystarczy przewinąć w górę. */
+html[ytcp-big][ytcp-mh="scroll"] #masthead-container.ytd-app {
+  position: relative !important;
+  top: auto !important;
+  transform: none !important;
+  opacity: 1 !important;
+  background: var(--yt-spec-base-background, #0f0f0f) !important;
+}
+
+/* Tryb „wysuwany": pasek schowany nad ekranem, wysuwa się po najechaniu
+   myszką na samą górną krawędź okna */
+html[ytcp-big][ytcp-mh="hover"] #masthead-container.ytd-app {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 2300 !important;
+  transform: translateY(calc(-100% + 6px)) !important;
+  opacity: 0 !important;
+  background: var(--yt-spec-base-background, #0f0f0f) !important;
+  transition: transform .18s ease, opacity .18s ease !important;
+}
+html[ytcp-big][ytcp-mh="hover"] #masthead-container.ytd-app:hover,
+html[ytcp-big][ytcp-mh="hover"] #masthead-container.ytd-app:focus-within {
+  transform: none !important;
+  opacity: 1 !important;
+}
+html[ytcp-big][ytcp-mh="hover"] ytd-app {
+  --ytd-masthead-height: 0px !important;
+}
+html[ytcp-big] #frosted-glass.ytd-app {
+  display: none !important;
+}
+
+/* Treść zaczyna się bezpośrednio pod paskiem (bez dodatkowego odstępu) */
+html[ytcp-big] #page-manager.ytd-app {
+  margin-top: 0 !important;
+}
+
+/* Odtwarzacz na całą wysokość okna */
+html[ytcp-big] ytd-watch-flexy #full-bleed-container.ytd-watch-flexy {
+  height: 100vh !important;
+  max-height: 100vh !important;
+  min-height: 0 !important;
+}
+html[ytcp-big] ytd-watch-flexy #player-full-bleed-container.ytd-watch-flexy {
+  height: 100% !important;
+  max-height: 100vh !important;
+  min-height: 0 !important;
+}
+html[ytcp-big] ytd-watch-flexy #full-bleed-container #movie_player,
+html[ytcp-big] ytd-watch-flexy #full-bleed-container .html5-video-player {
+  height: 100% !important;
+}
+
+/* ===== Przycisk „Film" – ustawia film z powrotem na cały ekran ===== */
+#ytcp-center-btn {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 2200;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 14px 9px 11px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(230, 33, 23, .92);
+  color: #fff;
+  font: 500 14px/1 Roboto, Arial, sans-serif;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .45);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(12px) scale(.9);
+  pointer-events: none;
+  transition: opacity .18s ease, transform .18s ease, background .15s;
+}
+#ytcp-center-btn[data-show] {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+#ytcp-center-btn:hover { background: #ff3b30; }
+
+/* ===== Przycisk na pasku odtwarzacza ===== */
+#movie_player #ytcp-player-btn {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  vertical-align: top;
+}
+#movie_player #ytcp-player-btn svg {
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+}
+
+/* ===== Miniodtwarzacz przy przewijaniu ===== */
+html { --ytcp-mini-w: 480px; }
+
+[ytcp-mini-on] {
+  position: fixed !important;
+  left: auto !important;
+  right: 20px !important;
+  top: calc(var(--ytcp-mini-top, 12px) + 40px) !important;
+  bottom: auto !important;
+  width: var(--ytcp-mini-w) !important;
+  height: calc(var(--ytcp-mini-w) * 9 / 16) !important;
+  max-width: calc(100vw - 40px) !important;
+  max-height: calc((100vw - 40px) * 9 / 16) !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  z-index: 2150 !important;
+  border-radius: 0 0 10px 10px !important;
+  overflow: hidden !important;
+  background: #000 !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .6) !important;
+}
+[ytcp-mini-on] ytd-player,
+[ytcp-mini-on] ytd-player #container,
+[ytcp-mini-on] #movie_player,
+[ytcp-mini-on] .html5-video-container {
+  width: 100% !important;
+  height: 100% !important;
+  padding: 0 !important;
+}
+[ytcp-mini-on] video.html5-main-video {
+  width: 100% !important;
+  height: 100% !important;
+  left: 0 !important;
+  top: 0 !important;
+  object-fit: contain !important;
+}
+/* w małym okienku chowamy pasek kontrolek YouTube – sterowanie jest na pasku nad podglądem */
+[ytcp-mini-on] .ytp-chrome-bottom,
+[ytcp-mini-on] .ytp-chrome-top,
+[ytcp-mini-on] .ytp-gradient-bottom,
+[ytcp-mini-on] .ytp-gradient-top,
+[ytcp-mini-on] .ytp-ce-element,
+[ytcp-mini-on] .ytp-pause-overlay,
+[ytcp-mini-on] .ytp-paid-content-overlay {
+  display: none !important;
+}
+
+#ytcp-mini-bar {
+  position: fixed;
+  right: 20px;
+  top: var(--ytcp-mini-top, 12px);
+  height: 40px;
+  width: min(var(--ytcp-mini-w), calc(100vw - 40px));
+  box-sizing: border-box;
+  z-index: 2151;
+  display: none;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 6px;
+  background: #212121;
+  color: #fff;
+  border-radius: 10px 10px 0 0;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .6);
+  font: 500 13px/1.2 Roboto, Arial, sans-serif;
+}
+#ytcp-mini-bar[data-show] { display: flex; }
+#ytcp-mini-bar button {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+#ytcp-mini-bar button:hover { background: rgba(255, 255, 255, .15); }
+#ytcp-mini-bar .ytcp-mini-title {
+  flex: 1;
+  min-width: 0;
+  padding: 0 6px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* ===== Kolory łapek pod filmem (aktywne gdy <html ytcp-colors>) ===== */
+html[ytcp-colors] ytd-watch-metadata like-button-view-model button,
+html[ytcp-colors] #top-level-buttons-computed like-button-view-model button {
+  color: var(--ytcp-like-color) !important;
+}
+html[ytcp-colors] ytd-watch-metadata dislike-button-view-model button,
+html[ytcp-colors] #top-level-buttons-computed dislike-button-view-model button {
+  color: var(--ytcp-dislike-color) !important;
+}
+/* ikona łapki w górę to animacja (lottie) z kolorami wpisanymi na sztywno – nadpisujemy je */
+html[ytcp-colors] ytd-watch-metadata like-button-view-model svg [fill]:not([fill="none"]),
+html[ytcp-colors] ytd-watch-metadata like-button-view-model svg path:not([fill]) {
+  fill: var(--ytcp-like-color) !important;
+}
+html[ytcp-colors] ytd-watch-metadata like-button-view-model svg [stroke]:not([stroke="none"]) {
+  stroke: var(--ytcp-like-color) !important;
+}
+html[ytcp-colors] ytd-watch-metadata dislike-button-view-model svg [fill]:not([fill="none"]),
+html[ytcp-colors] ytd-watch-metadata dislike-button-view-model svg path:not([fill]) {
+  fill: var(--ytcp-dislike-color) !important;
+}
+html[ytcp-colors] ytd-watch-metadata dislike-button-view-model svg [stroke]:not([stroke="none"]) {
+  stroke: var(--ytcp-dislike-color) !important;
+}
+
+/* ===== Duży przycisk „Odtwórz" na zablokowanym filmie ===== */
+#ytcp-start {
+  position: absolute !important;
+  left: 50% !important;
+  top: 50% !important;
+  right: auto !important;
+  bottom: auto !important;
+  transform: translate(-50%, -50%) !important;
+  margin: 0 !important;
+  width: max-content;
+  height: max-content;
+  z-index: 61;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+  font: 500 16px/1 Roboto, Arial, sans-serif;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  /* pojawianie się: tylko przezroczystość – nie rusza pozycji ani rozmiaru */
+  animation: ytcp-start-fade .2s ease-out both;
+}
+#ytcp-start[hidden] { display: none; }
+#ytcp-start .ytcp-start-ring {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, .6) !important;
+  border: 2px solid rgba(255, 255, 255, .85);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, .5);
+  /* osobna warstwa GPU = płynne powiększanie bez drgania */
+  transform: translateZ(0) scale(1);
+  will-change: transform;
+  backface-visibility: hidden;
+  transition:
+    transform .22s cubic-bezier(.2, .8, .3, 1),
+    background-color .22s ease,
+    border-color .22s ease;
+}
+#ytcp-start svg {
+  display: block;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  pointer-events: none;
+  /* trójkąt w ikonie jest już optycznie wyśrodkowany (środek ciężkości w środku koła) */
+}
+#ytcp-start .ytcp-start-label {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, .6) !important;
+  letter-spacing: .3px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .6);
+  pointer-events: none;
+}
+#ytcp-start:hover .ytcp-start-ring {
+  transform: translateZ(0) scale(1.08);
+  background: rgba(230, 33, 23, .92) !important;
+  border-color: #fff;
+}
+#ytcp-start:active .ytcp-start-ring {
+  transform: translateZ(0) scale(.98);
+  transition-duration: .08s;
+}
+#ytcp-start:focus-visible .ytcp-start-ring { outline: 3px solid #fff; outline-offset: 3px; }
+@keyframes ytcp-start-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+/* w małym okienku (miniodtwarzacz) mniejszy przycisk */
+[ytcp-mini-on] #ytcp-start .ytcp-start-ring { width: 60px; height: 60px; }
+[ytcp-mini-on] #ytcp-start svg { width: 28px; height: 28px; }
+[ytcp-mini-on] #ytcp-start .ytcp-start-label { display: none; }
+
+/* ===== Ukrywanie Shorts (osobno: główna/subskrypcje, wyszukiwanie, proponowane, menu) ===== */
+html[ytcp-hs-home] ytd-browse[page-subtype="home"] ytd-reel-shelf-renderer,
+html[ytcp-hs-home] ytd-browse[page-subtype="home"] ytd-rich-shelf-renderer[is-shorts],
+html[ytcp-hs-home] ytd-browse[page-subtype="home"] ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
+html[ytcp-hs-home] ytd-browse[page-subtype="home"] ytd-rich-section-renderer:has(ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2),
+html[ytcp-hs-home] ytd-browse[page-subtype="home"] grid-shelf-view-model:has(ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2),
+html[ytcp-hs-home] ytd-browse[page-subtype="home"] ytm-shorts-lockup-view-model,
+html[ytcp-hs-home] ytd-browse[page-subtype="home"] ytm-shorts-lockup-view-model-v2,
+html[ytcp-hs-home] ytd-browse[page-subtype="home"] ytd-rich-item-renderer:has(a[href^="/shorts/"]),
+html[ytcp-hs-home] ytd-browse[page-subtype="home"] ytd-video-renderer:has(a[href^="/shorts/"]),
+html[ytcp-hs-home] ytd-browse[page-subtype="home"] ytd-compact-video-renderer:has(a[href^="/shorts/"]),
+html[ytcp-hs-home] ytd-browse[page-subtype="home"] ytd-grid-video-renderer:has(a[href^="/shorts/"]),
+html[ytcp-hs-home] ytd-browse[page-subtype="home"] yt-lockup-view-model:has(a[href^="/shorts/"]),
+html[ytcp-hs-home] ytd-browse[page-subtype="subscriptions"] ytd-reel-shelf-renderer,
+html[ytcp-hs-home] ytd-browse[page-subtype="subscriptions"] ytd-rich-shelf-renderer[is-shorts],
+html[ytcp-hs-home] ytd-browse[page-subtype="subscriptions"] ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
+html[ytcp-hs-home] ytd-browse[page-subtype="subscriptions"] ytd-rich-section-renderer:has(ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2),
+html[ytcp-hs-home] ytd-browse[page-subtype="subscriptions"] grid-shelf-view-model:has(ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2),
+html[ytcp-hs-home] ytd-browse[page-subtype="subscriptions"] ytm-shorts-lockup-view-model,
+html[ytcp-hs-home] ytd-browse[page-subtype="subscriptions"] ytm-shorts-lockup-view-model-v2,
+html[ytcp-hs-home] ytd-browse[page-subtype="subscriptions"] ytd-rich-item-renderer:has(a[href^="/shorts/"]),
+html[ytcp-hs-home] ytd-browse[page-subtype="subscriptions"] ytd-video-renderer:has(a[href^="/shorts/"]),
+html[ytcp-hs-home] ytd-browse[page-subtype="subscriptions"] ytd-compact-video-renderer:has(a[href^="/shorts/"]),
+html[ytcp-hs-home] ytd-browse[page-subtype="subscriptions"] ytd-grid-video-renderer:has(a[href^="/shorts/"]),
+html[ytcp-hs-home] ytd-browse[page-subtype="subscriptions"] yt-lockup-view-model:has(a[href^="/shorts/"]) {
+  display: none !important;
+}
+html[ytcp-hs-search] ytd-search ytd-reel-shelf-renderer,
+html[ytcp-hs-search] ytd-search ytd-rich-shelf-renderer[is-shorts],
+html[ytcp-hs-search] ytd-search ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
+html[ytcp-hs-search] ytd-search ytd-rich-section-renderer:has(ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2),
+html[ytcp-hs-search] ytd-search grid-shelf-view-model:has(ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2),
+html[ytcp-hs-search] ytd-search ytm-shorts-lockup-view-model,
+html[ytcp-hs-search] ytd-search ytm-shorts-lockup-view-model-v2,
+html[ytcp-hs-search] ytd-search ytd-rich-item-renderer:has(a[href^="/shorts/"]),
+html[ytcp-hs-search] ytd-search ytd-video-renderer:has(a[href^="/shorts/"]),
+html[ytcp-hs-search] ytd-search ytd-compact-video-renderer:has(a[href^="/shorts/"]),
+html[ytcp-hs-search] ytd-search ytd-grid-video-renderer:has(a[href^="/shorts/"]),
+html[ytcp-hs-search] ytd-search yt-lockup-view-model:has(a[href^="/shorts/"]) {
+  display: none !important;
+}
+html[ytcp-hs-watch] ytd-watch-flexy ytd-reel-shelf-renderer,
+html[ytcp-hs-watch] ytd-watch-flexy ytd-rich-shelf-renderer[is-shorts],
+html[ytcp-hs-watch] ytd-watch-flexy ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
+html[ytcp-hs-watch] ytd-watch-flexy ytd-rich-section-renderer:has(ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2),
+html[ytcp-hs-watch] ytd-watch-flexy grid-shelf-view-model:has(ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2),
+html[ytcp-hs-watch] ytd-watch-flexy ytm-shorts-lockup-view-model,
+html[ytcp-hs-watch] ytd-watch-flexy ytm-shorts-lockup-view-model-v2,
+html[ytcp-hs-watch] ytd-watch-flexy ytd-rich-item-renderer:has(a[href^="/shorts/"]),
+html[ytcp-hs-watch] ytd-watch-flexy ytd-video-renderer:has(a[href^="/shorts/"]),
+html[ytcp-hs-watch] ytd-watch-flexy ytd-compact-video-renderer:has(a[href^="/shorts/"]),
+html[ytcp-hs-watch] ytd-watch-flexy ytd-grid-video-renderer:has(a[href^="/shorts/"]),
+html[ytcp-hs-watch] ytd-watch-flexy yt-lockup-view-model:has(a[href^="/shorts/"]) {
+  display: none !important;
+}
+html[ytcp-hs-search] ytd-search yt-chip-cloud-chip-renderer:has([title="Shorts"]),
+html[ytcp-hs-menu] ytd-guide-entry-renderer:has(a[href^="/shorts"]),
+html[ytcp-hs-menu] ytd-guide-entry-renderer:has(a[title="Shorts"]),
+html[ytcp-hs-menu] ytd-mini-guide-entry-renderer:has(a[href^="/shorts"]),
+html[ytcp-hs-menu] ytd-mini-guide-entry-renderer[aria-label="Shorts"] {
+  display: none !important;
+}
+
+/* ===== Ukrywanie elementów strony filmu ===== */
+html[ytcp-hide-comments] ytd-watch-flexy ytd-comments#comments,
+html[ytcp-hide-comments] ytd-watch-flexy #comments {
+  display: none !important;
+}
+html[ytcp-hide-related] ytd-watch-flexy #related,
+html[ytcp-hide-related] ytd-watch-flexy ytd-watch-next-secondary-results-renderer {
+  display: none !important;
+}
+/* karty na ostatnich sekundach filmu i ściana filmów po jego końcu
+   (odliczanie autoodtwarzania zostaje) */
+html[ytcp-hide-endcards] #movie_player .ytp-ce-element,
+html[ytcp-hide-endcards] #movie_player .ytp-ce-covering-overlay,
+html[ytcp-hide-endcards] #movie_player .html5-endscreen.videowall-endscreen,
+html[ytcp-hide-endcards] #movie_player .ytp-endscreen-content {
+  display: none !important;
+}
+
+/* ===== Pozycja miniodtwarzacza (róg ekranu) ===== */
+html[ytcp-mini-pos$="l"] [ytcp-mini-on],
+html[ytcp-mini-pos$="l"] #ytcp-mini-bar {
+  left: 20px !important;
+  right: auto !important;
+}
+html[ytcp-mini-pos^="b"] [ytcp-mini-on] {
+  top: auto !important;
+  bottom: 20px !important;
+}
+html[ytcp-mini-pos^="b"] #ytcp-mini-bar {
+  top: auto;
+  bottom: calc(20px + min(var(--ytcp-mini-w), 100vw - 40px) * 9 / 16);
+}
+
+/* ===== Przyciemnienie zablokowanego filmu (pod przyciskiem „Odtwórz") ===== */
+#ytcp-dim {
+  position: absolute;
+  inset: 0;
+  z-index: 30;              /* nad obrazem, pod paskiem kontrolek YouTube */
+  background: rgba(0, 0, 0, var(--ytcp-dim, .4));
+  pointer-events: none;     /* kliknięcia przechodzą do odtwarzacza */
+  animation: ytcp-start-fade .25s ease-out both;
+}
+#ytcp-dim[hidden] { display: none; }
+
+/* ===== Układ siatki: ile kafelków w rzędzie (0 = jak YouTube) =====
+   Szerokość kafelka liczymy sami, z równymi odstępami, żeby rząd zawsze się domykał. */
+html[ytcp-g-hv] ytd-browse[page-subtype="home"] ytd-rich-grid-renderer {
+  --ytd-rich-grid-items-per-row: var(--ytcp-g-hv) !important;
+  --ytd-rich-grid-slim-items-per-row: var(--ytcp-g-hv) !important;
+}
+html[ytcp-g-hv] ytd-browse[page-subtype="home"] ytd-rich-grid-renderer > #contents {
+  display: grid !important;
+  grid-template-columns: repeat(var(--ytcp-g-hv), minmax(0, 1fr)) !important;
+  column-gap: var(--ytd-rich-grid-item-margin, 16px) !important;
+  grid-auto-flow: row dense !important;   /* dziury przed półkami wypełniają kolejne filmy */
+}
+html[ytcp-g-hv] ytd-browse[page-subtype="home"] ytd-rich-grid-renderer > #contents > * {
+  grid-column: 1 / -1;                    /* półki, ładowanie itp. na całą szerokość */
+}
+html[ytcp-g-hv] ytd-browse[page-subtype="home"] ytd-rich-grid-renderer > #contents > ytd-rich-item-renderer {
+  grid-column: auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+html[ytcp-g-hs] ytd-browse[page-subtype="home"] ytd-rich-shelf-renderer[is-shorts] {
+  --ytd-rich-grid-items-per-row: var(--ytcp-g-hs) !important;
+  --ytd-rich-grid-slim-items-per-row: var(--ytcp-g-hs) !important;
+}
+html[ytcp-g-hs] ytd-browse[page-subtype="home"] ytd-rich-shelf-renderer[is-shorts] #contents > ytd-rich-item-renderer {
+  width: calc(100% / var(--ytcp-g-hs) - var(--ytd-rich-grid-item-margin, 16px) - .01px) !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  margin-left: calc(var(--ytd-rich-grid-item-margin, 16px) / 2) !important;
+  margin-right: calc(var(--ytd-rich-grid-item-margin, 16px) / 2) !important;
+}
+
+html[ytcp-g-cv] ytd-browse[page-subtype="channels"] ytd-rich-grid-renderer:not([is-shorts-grid]) {
+  --ytd-rich-grid-items-per-row: var(--ytcp-g-cv) !important;
+  --ytd-rich-grid-slim-items-per-row: var(--ytcp-g-cv) !important;
+}
+html[ytcp-g-cv] ytd-browse[page-subtype="channels"] ytd-rich-grid-renderer:not([is-shorts-grid]) > #contents {
+  display: grid !important;
+  grid-template-columns: repeat(var(--ytcp-g-cv), minmax(0, 1fr)) !important;
+  column-gap: var(--ytd-rich-grid-item-margin, 16px) !important;
+  grid-auto-flow: row dense !important;   /* dziury przed półkami wypełniają kolejne filmy */
+}
+html[ytcp-g-cv] ytd-browse[page-subtype="channels"] ytd-rich-grid-renderer:not([is-shorts-grid]) > #contents > * {
+  grid-column: 1 / -1;                    /* półki, ładowanie itp. na całą szerokość */
+}
+html[ytcp-g-cv] ytd-browse[page-subtype="channels"] ytd-rich-grid-renderer:not([is-shorts-grid]) > #contents > ytd-rich-item-renderer {
+  grid-column: auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+html[ytcp-g-cs] ytd-browse[page-subtype="channels"] ytd-rich-grid-renderer[is-shorts-grid] {
+  --ytd-rich-grid-items-per-row: var(--ytcp-g-cs) !important;
+  --ytd-rich-grid-slim-items-per-row: var(--ytcp-g-cs) !important;
+}
+html[ytcp-g-cs] ytd-browse[page-subtype="channels"] ytd-rich-grid-renderer[is-shorts-grid] > #contents {
+  display: grid !important;
+  grid-template-columns: repeat(var(--ytcp-g-cs), minmax(0, 1fr)) !important;
+  column-gap: var(--ytd-rich-grid-item-margin, 16px) !important;
+  grid-auto-flow: row dense !important;   /* dziury przed półkami wypełniają kolejne filmy */
+}
+html[ytcp-g-cs] ytd-browse[page-subtype="channels"] ytd-rich-grid-renderer[is-shorts-grid] > #contents > * {
+  grid-column: 1 / -1;                    /* półki, ładowanie itp. na całą szerokość */
+}
+html[ytcp-g-cs] ytd-browse[page-subtype="channels"] ytd-rich-grid-renderer[is-shorts-grid] > #contents > ytd-rich-item-renderer {
+  grid-column: auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* ===== Gry (YouTube Playables) na stronie głównej ===== */
+html[ytcp-hide-games] ytd-browse[page-subtype="home"] ytd-rich-section-renderer:has(ytd-mini-game-card-view-model),
+html[ytcp-hide-games] ytd-browse[page-subtype="home"] ytd-rich-item-renderer:has(ytd-mini-game-card-view-model),
+html[ytcp-hide-games] ytd-guide-entry-renderer:has(a[href^="/playables"]),
+html[ytcp-hide-games] ytd-mini-guide-entry-renderer:has(a[href^="/playables"]) {
+  display: none !important;
+}
+html[ytcp-g-hg] ytd-browse[page-subtype="home"] ytd-rich-shelf-renderer:has(ytd-mini-game-card-view-model) {
+  --ytd-rich-grid-items-per-row: var(--ytcp-g-hg) !important;
+  --ytd-rich-grid-mini-game-cards-per-row: var(--ytcp-g-hg) !important;
+  --ytd-rich-grid-game-cards-per-row: var(--ytcp-g-hg) !important;
+}
+html[ytcp-g-hg] ytd-browse[page-subtype="home"] ytd-rich-shelf-renderer:has(ytd-mini-game-card-view-model) #contents > ytd-rich-item-renderer {
+  width: calc(100% / var(--ytcp-g-hg) - var(--ytd-rich-grid-item-margin, 16px) - .01px) !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  margin-left: calc(var(--ytd-rich-grid-item-margin, 16px) / 2) !important;
+  margin-right: calc(var(--ytd-rich-grid-item-margin, 16px) / 2) !important;
+}
+
+/* ===== Ukrywanie przycisków pod filmem (rozpoznawane po etykiecie, EN + PL) ===== */
+html[ytcp-hb-share] ytd-watch-metadata #actions yt-button-view-model:has(button[aria-label^="Share"]),
+html[ytcp-hb-share] ytd-watch-metadata #actions ytd-button-renderer:has(button[aria-label^="Share"]),
+html[ytcp-hb-share] ytd-watch-metadata #actions yt-button-view-model:has(button[aria-label^="Udostępnij"]),
+html[ytcp-hb-share] ytd-watch-metadata #actions ytd-button-renderer:has(button[aria-label^="Udostępnij"]) {
+  display: none !important;
+}
+html[ytcp-hb-save] ytd-watch-metadata #actions yt-button-view-model:has(button[aria-label^="Save"]),
+html[ytcp-hb-save] ytd-watch-metadata #actions ytd-button-renderer:has(button[aria-label^="Save"]),
+html[ytcp-hb-save] ytd-watch-metadata #actions yt-button-view-model:has(button[aria-label^="Zapisz"]),
+html[ytcp-hb-save] ytd-watch-metadata #actions ytd-button-renderer:has(button[aria-label^="Zapisz"]) {
+  display: none !important;
+}
+html[ytcp-hb-clip] ytd-watch-metadata #actions yt-button-view-model:has(button[aria-label^="Clip"]),
+html[ytcp-hb-clip] ytd-watch-metadata #actions ytd-button-renderer:has(button[aria-label^="Clip"]),
+html[ytcp-hb-clip] ytd-watch-metadata #actions yt-button-view-model:has(button[aria-label^="Klip"]),
+html[ytcp-hb-clip] ytd-watch-metadata #actions ytd-button-renderer:has(button[aria-label^="Klip"]),
+html[ytcp-hb-clip] ytd-watch-metadata #actions yt-button-view-model:has(button[aria-label^="Utwórz klip"]),
+html[ytcp-hb-clip] ytd-watch-metadata #actions ytd-button-renderer:has(button[aria-label^="Utwórz klip"]) {
+  display: none !important;
+}
+html[ytcp-hb-download] ytd-watch-metadata #actions yt-button-view-model:has(button[aria-label^="Download"]),
+html[ytcp-hb-download] ytd-watch-metadata #actions ytd-button-renderer:has(button[aria-label^="Download"]),
+html[ytcp-hb-download] ytd-watch-metadata #actions yt-button-view-model:has(button[aria-label^="Pobierz"]),
+html[ytcp-hb-download] ytd-watch-metadata #actions ytd-button-renderer:has(button[aria-label^="Pobierz"]),
+html[ytcp-hb-download] ytd-watch-metadata ytd-download-button-renderer {
+  display: none !important;
+}
+html[ytcp-hb-thanks] ytd-watch-metadata #actions yt-button-view-model:has(button[aria-label^="Thanks"]),
+html[ytcp-hb-thanks] ytd-watch-metadata #actions ytd-button-renderer:has(button[aria-label^="Thanks"]),
+html[ytcp-hb-thanks] ytd-watch-metadata #actions yt-button-view-model:has(button[aria-label^="Dziękuję"]),
+html[ytcp-hb-thanks] ytd-watch-metadata #actions ytd-button-renderer:has(button[aria-label^="Dziękuję"]),
+html[ytcp-hb-thanks] ytd-watch-metadata #actions yt-button-view-model:has(button[aria-label^="Podziękuj"]),
+html[ytcp-hb-thanks] ytd-watch-metadata #actions ytd-button-renderer:has(button[aria-label^="Podziękuj"]),
+html[ytcp-hb-thanks] ytd-watch-metadata #actions yt-button-view-model:has(button[aria-label^="Podziękowania"]),
+html[ytcp-hb-thanks] ytd-watch-metadata #actions ytd-button-renderer:has(button[aria-label^="Podziękowania"]),
+html[ytcp-hb-thanks] ytd-watch-metadata #actions yt-button-view-model:has(button[aria-label^="Super Thanks"]),
+html[ytcp-hb-thanks] ytd-watch-metadata #actions ytd-button-renderer:has(button[aria-label^="Super Thanks"]) {
+  display: none !important;
+}
+html[ytcp-hb-hype] ytd-watch-metadata #actions yt-button-view-model:has(button[aria-label^="Hype"]),
+html[ytcp-hb-hype] ytd-watch-metadata #actions ytd-button-renderer:has(button[aria-label^="Hype"]) {
+  display: none !important;
+}
+
+/* ===== Ukrywanie: czat na żywo, sklep/merch twórcy, filtry tematów na głównej ===== */
+html[ytcp-hide-chat] ytd-watch-flexy #chat-container,
+html[ytcp-hide-chat] ytd-watch-flexy ytd-live-chat-frame,
+html[ytcp-hide-chat] ytd-watch-flexy #chat {
+  display: none !important;
+}
+html[ytcp-hide-merch] ytd-merch-shelf-renderer,
+html[ytcp-hide-merch] ytd-ticket-shelf-renderer,
+html[ytcp-hide-merch] ytd-watch-flexy #ticket-shelf,
+html[ytcp-hide-merch] ytd-watch-flexy #merch-shelf,
+html[ytcp-hide-merch] ytd-watch-flexy ytd-product-list-renderer,
+html[ytcp-hide-merch] ytd-browse[page-subtype="channels"] ytd-merch-shelf-renderer {
+  display: none !important;
+}
+html[ytcp-hide-chips] ytd-browse[page-subtype="home"] ytd-feed-filter-chip-bar-renderer,
+html[ytcp-hide-chips] ytd-browse[page-subtype="home"] #chips-wrapper {
+  display: none !important;
+}
+
+/* ===== Czarna lista: ukryte kafelki ===== */
+[ytcp-blocked] { display: none !important; }
+
+/* ===== Dokładna data publikacji pod filmem ===== */
+#ytcp-date::before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 5px;
+  vertical-align: -2px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2H7zM5 9h14v11H5V9z'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2H7zM5 9h14v11H5V9z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+#ytcp-date {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .1);
+  font-weight: 500;
+  white-space: nowrap;
+}
+html:not([dark]) #ytcp-date { background: rgba(0, 0, 0, .06); }
+
+/* ===== Własne kolory YouTube: każdy element osobno (html[ytcp-c-NAZWA] + --ytcp-c-NAZWA) ===== */
+html[ytcp-c-bg],
+html[ytcp-c-bg] [dark],
+html[ytcp-c-bg] [darker-dark-theme] {
+  --yt-spec-base-background: var(--ytcp-c-bg) !important;
+  --yt-spec-general-background-a: var(--ytcp-c-bg) !important;
+  --yt-spec-general-background-b: var(--ytcp-c-bg) !important;
+  --yt-spec-brand-background-solid: var(--ytcp-c-bg) !important;
+  --yt-spec-brand-background-primary: var(--ytcp-c-bg) !important;
+  --yt-spec-frosted-glass-desktop: var(--ytcp-c-bg) !important;
+  --yt-spec-text-primary-inverse: var(--ytcp-c-bg) !important;
+}
+html[ytcp-c-bg],
+html[ytcp-c-bg] body,
+html[ytcp-c-bg] ytd-app,
+html[ytcp-c-bg] ytd-browse,
+html[ytcp-c-bg] ytd-search,
+html[ytcp-c-bg] ytd-watch-flexy,
+html[ytcp-c-bg] ytd-two-column-browse-results-renderer,
+html[ytcp-c-bg] ytd-feed-filter-chip-bar-renderer #chips-wrapper,
+html[ytcp-c-bg] #frosted-glass {
+  background-color: var(--ytcp-c-bg) !important;
+}
+html[ytcp-c-surface],
+html[ytcp-c-surface] [dark],
+html[ytcp-c-surface] [darker-dark-theme] {
+  --yt-spec-raised-background: var(--ytcp-c-surface) !important;
+  --yt-spec-menu-background: var(--ytcp-c-surface) !important;
+  --yt-spec-general-background-c: var(--ytcp-c-surface) !important;
+  --yt-spec-brand-background-secondary: var(--ytcp-c-surface) !important;
+}
+html[ytcp-c-surface] tp-yt-iron-dropdown ytd-menu-popup-renderer,
+html[ytcp-c-surface] ytd-multi-page-menu-renderer,
+html[ytcp-c-surface] tp-yt-paper-dialog,
+html[ytcp-c-surface] yt-sheet-view-model,
+html[ytcp-c-surface] ytd-engagement-panel-section-list-renderer,
+html[ytcp-c-surface] ytd-watch-metadata #description,
+html[ytcp-c-surface] ytd-comment-simplebox-renderer #placeholder-area {
+  background-color: var(--ytcp-c-surface) !important;
+}
+html[ytcp-c-text],
+html[ytcp-c-text] [dark],
+html[ytcp-c-text] [darker-dark-theme] {
+  --yt-spec-text-primary: var(--ytcp-c-text) !important;
+  --yt-spec-icon-active-other: var(--ytcp-c-text) !important;
+  --yt-spec-inverted-background: var(--ytcp-c-text) !important;
+}
+html[ytcp-c-text]:not([ytcp-c-text2]),
+html[ytcp-c-text]:not([ytcp-c-text2]) [dark],
+html[ytcp-c-text]:not([ytcp-c-text2]) [darker-dark-theme] {
+  --yt-spec-text-secondary: color-mix(in srgb, var(--ytcp-c-text) 68%, transparent) !important;
+}
+html[ytcp-c-text] body {
+  color: var(--ytcp-c-text);
+}
+html[ytcp-c-text2],
+html[ytcp-c-text2] [dark],
+html[ytcp-c-text2] [darker-dark-theme] {
+  --yt-spec-text-secondary: var(--ytcp-c-text2) !important;
+  --yt-spec-text-disabled: color-mix(in srgb, var(--ytcp-c-text2) 60%, transparent) !important;
+}
+html[ytcp-c-link],
+html[ytcp-c-link] [dark],
+html[ytcp-c-link] [darker-dark-theme] {
+  --yt-spec-call-to-action: var(--ytcp-c-link) !important;
+  --yt-spec-themed-blue: var(--ytcp-c-link) !important;
+}
+html[ytcp-c-link] ytd-watch-metadata #description a,
+html[ytcp-c-link] ytd-text-inline-expander a,
+html[ytcp-c-link] #content-text a,
+html[ytcp-c-link] yt-attributed-string a[href*="/hashtag/"] {
+  color: var(--ytcp-c-link) !important;
+}
+html[ytcp-c-divider],
+html[ytcp-c-divider] [dark],
+html[ytcp-c-divider] [darker-dark-theme] {
+  --yt-spec-10-percent-layer: var(--ytcp-c-divider) !important;
+  --yt-spec-outline: var(--ytcp-c-divider) !important;
+}
+html[ytcp-c-masthead] #masthead-container,
+html[ytcp-c-masthead] ytd-masthead,
+html[ytcp-c-masthead] ytd-masthead #background,
+html[ytcp-c-masthead] #frosted-glass {
+  background: var(--ytcp-c-masthead) !important;
+}
+html[ytcp-c-logoBg] ytd-logo #logo-icon svg > g:first-child > path:first-child,
+html[ytcp-c-logoBg] ytd-topbar-logo-renderer #logo-icon svg > g:first-child > path:first-child {
+  fill: var(--ytcp-c-logoBg) !important;
+}
+html[ytcp-c-logoPlay] ytd-logo #logo-icon svg > g:first-child > path:nth-child(2),
+html[ytcp-c-logoPlay] ytd-topbar-logo-renderer #logo-icon svg > g:first-child > path:nth-child(2) {
+  fill: var(--ytcp-c-logoPlay) !important;
+}
+html[ytcp-c-logoText] ytd-logo #logo-icon svg g[id^="youtube-paths"] path,
+html[ytcp-c-logoText] ytd-topbar-logo-renderer #logo-icon svg g[id^="youtube-paths"] path,
+html[ytcp-c-logoText] ytd-logo #logo-icon svg > g:not(:first-child) path,
+html[ytcp-c-logoText] ytd-topbar-logo-renderer #logo-icon svg > g:not(:first-child) path {
+  fill: var(--ytcp-c-logoText) !important;
+}
+html[ytcp-c-searchBg] yt-searchbox .ytSearchboxComponentInputBox,
+html[ytcp-c-searchBg] yt-searchbox .ytSearchboxComponentSearchButton,
+html[ytcp-c-searchBg] ytd-searchbox #container,
+html[ytcp-c-searchBg] ytd-searchbox #search-icon-legacy {
+  background-color: var(--ytcp-c-searchBg) !important;
+  border-color: color-mix(in srgb, var(--ytcp-c-searchBg) 70%, #888) !important;
+}
+html[ytcp-c-searchText] yt-searchbox input,
+html[ytcp-c-searchText] ytd-searchbox input,
+html[ytcp-c-searchText] yt-searchbox .ytSearchboxComponentSearchButton,
+html[ytcp-c-searchText] yt-searchbox input::placeholder {
+  color: var(--ytcp-c-searchText) !important;
+  fill: var(--ytcp-c-searchText) !important;
+}
+html[ytcp-c-icons] ytd-masthead yt-icon:not(#logo-icon),
+html[ytcp-c-icons] ytd-masthead yt-icon-button,
+html[ytcp-c-icons] ytd-masthead button:not(.ytSearchboxComponentSearchButton),
+html[ytcp-c-icons] ytd-masthead #guide-button {
+  color: var(--ytcp-c-icons) !important;
+  fill: var(--ytcp-c-icons) !important;
+}
+html[ytcp-c-guideBg] tp-yt-app-drawer#guide #contentContainer,
+html[ytcp-c-guideBg] ytd-guide-renderer,
+html[ytcp-c-guideBg] ytd-mini-guide-renderer,
+html[ytcp-c-guideBg] ytd-mini-guide-entry-renderer {
+  background-color: var(--ytcp-c-guideBg) !important;
+}
+html[ytcp-c-guideActive] ytd-guide-entry-renderer[active] tp-yt-paper-item,
+html[ytcp-c-guideActive] ytd-guide-entry-renderer[active] a#endpoint,
+html[ytcp-c-guideActive] ytd-mini-guide-entry-renderer[active] a {
+  background-color: var(--ytcp-c-guideActive) !important;
+}
+html[ytcp-c-chipBg] .ytChipShapeChip:not(.ytChipShapeActive),
+html[ytcp-c-chipBg] yt-chip-cloud-chip-renderer:not([selected]) #chip-container,
+html[ytcp-c-chipBg] .ytSpecButtonShapeNextTonal,
+html[ytcp-c-chipBg] .yt-spec-button-shape-next--tonal {
+  background-color: var(--ytcp-c-chipBg) !important;
+}
+html[ytcp-c-chipText] .ytChipShapeChip:not(.ytChipShapeActive),
+html[ytcp-c-chipText] yt-chip-cloud-chip-renderer:not([selected]) #chip-container,
+html[ytcp-c-chipText] .ytSpecButtonShapeNextTonal,
+html[ytcp-c-chipText] .yt-spec-button-shape-next--tonal {
+  color: var(--ytcp-c-chipText) !important;
+}
+html[ytcp-c-chipActiveBg] .ytChipShapeActive,
+html[ytcp-c-chipActiveBg] yt-chip-cloud-chip-renderer[selected] #chip-container {
+  background-color: var(--ytcp-c-chipActiveBg) !important;
+}
+html[ytcp-c-chipActiveText] .ytChipShapeActive,
+html[ytcp-c-chipActiveText] yt-chip-cloud-chip-renderer[selected] #chip-container {
+  color: var(--ytcp-c-chipActiveText) !important;
+}
+html[ytcp-c-subBg] #subscribe-button .ytSpecButtonShapeNextFilled,
+html[ytcp-c-subBg] #subscribe-button .yt-spec-button-shape-next--filled,
+html[ytcp-c-subBg] ytd-subscribe-button-renderer:not([subscribed]) button {
+  background-color: var(--ytcp-c-subBg) !important;
+}
+html[ytcp-c-subText] #subscribe-button .ytSpecButtonShapeNextFilled,
+html[ytcp-c-subText] #subscribe-button .yt-spec-button-shape-next--filled,
+html[ytcp-c-subText] ytd-subscribe-button-renderer:not([subscribed]) button {
+  color: var(--ytcp-c-subText) !important;
+}
+html[ytcp-c-progress] .ytp-play-progress,
+html[ytcp-c-progress] .ytp-play-progress.ytp-swatch-background-color,
+html[ytcp-c-progress] .ytp-scrubber-button.ytp-swatch-background-color {
+  background: var(--ytcp-c-progress) !important;
+}
+html[ytcp-c-scrubber] .ytp-scrubber-button,
+html[ytcp-c-scrubber] .ytp-scrubber-button.ytp-swatch-background-color {
+  background: var(--ytcp-c-scrubber) !important;
+}
+html[ytcp-c-buffer] .ytp-load-progress {
+  background: var(--ytcp-c-buffer) !important;
+}
+html[ytcp-c-controls] .ytp-chrome-bottom,
+html[ytcp-c-controls] .ytp-chrome-bottom .ytp-button,
+html[ytcp-c-controls] .ytp-time-display {
+  color: var(--ytcp-c-controls) !important;
+}
+html[ytcp-c-controls] .ytp-chrome-bottom .ytp-svg-fill,
+html[ytcp-c-controls] .ytp-chrome-bottom .ytp-button svg path:not([fill="none"]) {
+  fill: var(--ytcp-c-controls) !important;
+}
+html[ytcp-c-volume] .ytp-volume-slider-handle,
+html[ytcp-c-volume] .ytp-volume-slider-handle::before {
+  background: var(--ytcp-c-volume) !important;
+}
+html[ytcp-c-thumbProgress] ytd-thumbnail-overlay-resume-playback-renderer #progress,
+html[ytcp-c-thumbProgress] .ytThumbnailOverlayProgressBarHostWatchedProgressBarSegment {
+  background: var(--ytcp-c-thumbProgress) !important;
+}
+
+/* ===== Układ transmisji na żywo jak na Twitchu (html[ytcp-live]) ===== */
+/* wspólne: czat przypięty z boku */
+html[ytcp-live] { --ytcp-live-top: 56px; }
+html[ytcp-live] ytd-app { background: var(--yt-spec-base-background, #0f0f0f) !important; }
+
+[ytcp-live-chat] {
+  position: fixed !important;
+  top: var(--ytcp-live-top) !important;
+  right: 0 !important;
+  left: auto !important;
+  bottom: auto !important;
+  width: var(--ytcp-live-chat-w, 340px) !important;
+  height: calc(100vh - var(--ytcp-live-top)) !important;
+  max-height: none !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  border: 0 !important;
+  border-left: 1px solid rgba(255, 255, 255, .1) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  background: var(--yt-spec-base-background, #0f0f0f) !important;
+  z-index: 2010 !important;
+}
+html[ytcp-live-left] [ytcp-live-chat] {
+  left: 0 !important;
+  right: auto !important;
+  border-left: 0 !important;
+  border-right: 1px solid rgba(255, 255, 255, .1) !important;
+}
+[ytcp-live-chat] iframe#chatframe { flex: 1 1 auto !important; height: 100% !important; min-height: 0 !important; }
+/* zwinięty przyciskiem YouTube „Ukryj czat” – zostaje sam przycisk „Pokaż czat” */
+[ytcp-live-chat][collapsed] {
+  top: auto !important; bottom: 70px !important; right: 12px !important;
+  width: auto !important; height: auto !important; background: transparent !important; border: 0 !important;
+}
+html[ytcp-live-left] [ytcp-live-chat][collapsed] { left: 12px !important; right: auto !important; }
+/* czat zwinięty naszym przyciskiem */
+html[ytcp-live-chathidden] ytd-live-chat-frame#chat { display: none !important; }
+
+/* przycisk zwijania czatu (jak „Collapse Chat” na Twitchu) */
+#ytcp-chat-toggle {
+  position: fixed;
+  top: calc(var(--ytcp-live-top) + 8px);
+  right: calc(var(--ytcp-live-chat-w, 340px) + 8px);
+  z-index: 2170;
+  width: 34px; height: 34px;
+  display: none; align-items: center; justify-content: center;
+  border: 1px solid rgba(255, 255, 255, .18); border-radius: 8px;
+  background: rgba(15, 15, 15, .82); color: #fff; cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .4);
+  transition: background .15s, opacity .15s;
+  opacity: .85;
+}
+html[ytcp-live] #ytcp-chat-toggle { display: inline-flex; }
+#ytcp-chat-toggle:hover { background: #3a3a3a; opacity: 1; }
+#ytcp-chat-toggle:focus-visible { outline: 2px solid #ff8a80; outline-offset: 2px; }
+html[ytcp-live-left] #ytcp-chat-toggle { right: auto; left: calc(var(--ytcp-live-chat-w, 340px) + 8px); }
+
+/* przycisk trybu na pasku odtwarzacza */
+#movie_player #ytcp-live-btn { display: inline-flex !important; align-items: center; justify-content: center; color: #fff; vertical-align: top; }
+#movie_player #ytcp-live-btn svg { width: 22px !important; height: 22px !important; }
+#movie_player #ytcp-live-btn svg { width: 24px; height: 24px; pointer-events: none; }
+
+/* ---------- TEATR: film na całą wysokość ekranu, reszta po przewinięciu ---------- */
+html[ytcp-live-theater][ytcp-live-nomh] { --ytcp-live-top: 0px; }
+html[ytcp-live-theater][ytcp-live-nomh] #masthead-container { display: none !important; }
+html[ytcp-live-theater][ytcp-live-nomh] ytd-page-manager#page-manager { margin-top: 0 !important; }
+/* ---------- OBA TRYBY (html[ytcp-live-normal]): przewijana strona jak kanał na Twitchu ---------- */
+/* bez lewego menu */
+html[ytcp-live] tp-yt-app-drawer#guide,
+html[ytcp-live] ytd-mini-guide-renderer { display: none !important; }
+html[ytcp-live-normal] ytd-app { --ytd-mini-guide-width: 0px !important; --app-drawer-width: 0px !important; }
+html[ytcp-live-normal] ytd-page-manager#page-manager { margin-left: 0 !important; }
+/* strona = obszar obok czatu; u góry miejsce na odtwarzacz */
+html[ytcp-live-normal] ytd-watch-flexy {
+  display: block !important;
+  margin-right: var(--ytcp-live-chat-w, 340px) !important;
+  margin-left: 0 !important;
+  padding-top: calc(var(--ytcp-lp-h, 56.25vw) + 12px) !important;
+  max-width: none !important;
+  min-width: 0 !important;
+}
+html[ytcp-live-normal][ytcp-live-left] ytd-watch-flexy { margin-right: 0 !important; margin-left: var(--ytcp-live-chat-w, 340px) !important; }
+/* oryginalne miejsce odtwarzacza YouTube – zwinięte (nasz odtwarzacz jest przypięty) */
+html[ytcp-live-normal] ytd-watch-flexy #full-bleed-container,
+html[ytcp-live-normal] ytd-watch-flexy #player-full-bleed-container,
+html[ytcp-live-normal] ytd-watch-flexy #panels-full-bleed-container,
+html[ytcp-live-normal] ytd-watch-flexy #player,
+html[ytcp-live-normal] ytd-watch-flexy #player-container-outer,
+html[ytcp-live-normal] ytd-watch-flexy #player-container-inner,
+html[ytcp-live-normal] ytd-watch-flexy #chat-container {
+  height: 0 !important; min-height: 0 !important; max-height: 0 !important;
+  padding: 0 !important; margin: 0 !important;
+  background: none !important; overflow: visible !important;
+}
+html[ytcp-live-normal] ytd-watch-flexy #cinematics-container,
+html[ytcp-live-normal] ytd-watch-flexy #cinematics { display: none !important; }
+/* odtwarzacz = zwykła część strony u góry ytd-watch-flexy: przewija się natywnie, w tym samym
+   tempie co opis i filmy (bez przesuwania skryptem) */
+html[ytcp-live-normal] ytd-watch-flexy { position: relative !important; }
+html[ytcp-live-normal] ytd-watch-flexy #full-bleed-container,
+html[ytcp-live-normal] ytd-watch-flexy #player-full-bleed-container,
+html[ytcp-live-normal] ytd-watch-flexy #columns,
+html[ytcp-live-normal] ytd-watch-flexy #primary,
+html[ytcp-live-normal] ytd-watch-flexy #primary-inner,
+html[ytcp-live-normal] ytd-watch-flexy #player,
+html[ytcp-live-normal] ytd-watch-flexy #player-container-outer,
+html[ytcp-live-normal] ytd-watch-flexy #player-container-inner {
+  position: static !important;
+}
+html[ytcp-live-normal] [ytcp-live-player] {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important; right: auto !important; bottom: auto !important;
+  width: 100% !important;
+  height: var(--ytcp-lp-h, 56.25vw) !important;
+  max-width: none !important; max-height: none !important; min-height: 0 !important;
+  margin: 0 !important; padding: 0 !important;
+  z-index: 2000 !important; background: #000 !important;
+  transform: none !important;
+}
+/* pod filmem jedna kolumna: tytuł, opis, potem proponowane */
+html[ytcp-live-normal] ytd-watch-flexy #columns {
+  display: block !important; max-width: none !important; min-width: 0 !important;
+  margin: 0 !important; padding: 0 24px 40px !important;
+}
+html[ytcp-live-normal] ytd-watch-flexy #primary,
+html[ytcp-live-normal] ytd-watch-flexy #primary-inner,
+html[ytcp-live-normal] ytd-watch-flexy #secondary,
+html[ytcp-live-normal] ytd-watch-flexy #secondary-inner {
+  width: auto !important; max-width: none !important; min-width: 0 !important;
+  padding: 0 !important; margin: 0 !important; float: none !important;
+}
+html[ytcp-live-normal] ytd-watch-flexy #secondary { margin-top: 24px !important; }
+/* proponowane jak na stronie głównej: siatka pionowych kart */
+html[ytcp-live-normal] #related ytd-item-section-renderer > #contents,
+html[ytcp-live-normal] #related ytd-watch-next-secondary-results-renderer > #items:not(:has(ytd-item-section-renderer)) {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)) !important;
+  gap: 28px 16px !important;
+}
+html[ytcp-live-normal] #related ytd-item-section-renderer > #contents > *:not(yt-lockup-view-model):not(ytd-compact-video-renderer):not(ytd-compact-radio-renderer):not(ytd-compact-playlist-renderer) {
+  grid-column: 1 / -1;
+}
+html[ytcp-live-normal] #related yt-lockup-view-model,
+html[ytcp-live-normal] #related ytd-compact-video-renderer { margin: 0 !important; min-width: 0 !important; width: auto !important; }
+html[ytcp-live-normal] #related .ytLockupViewModelHorizontal {
+  flex-direction: column !important; align-items: stretch !important;
+}
+html[ytcp-live-normal] #related .ytLockupViewModelHorizontal .ytLockupViewModelContentImage,
+html[ytcp-live-normal] #related .ytLockupViewModelCompact .ytLockupViewModelContentImage {
+  width: 100% !important; max-width: none !important; min-width: 0 !important; margin: 0 0 12px 0 !important; flex: none !important;
+}
+html[ytcp-live-normal] #related ytd-compact-video-renderer #dismissible { flex-direction: column !important; }
+html[ytcp-live-normal] #related ytd-compact-video-renderer ytd-thumbnail { width: 100% !important; margin: 0 0 12px 0 !important; }
+
+/* zwykły: panel boczny YouTube (pojawia się w trybie kinowym) nie może nachodzić na film */
+html[ytcp-live-normal] #panels-full-bleed-container { visibility: hidden !important; }
+html[ytcp-live-normal] [ytcp-live-chat] { visibility: visible !important; }
+
+/* przycisk awaryjny (gdy nie da się wstawić go do nagłówka czatu) – w środku czatu, pod nagłówkiem */
+html[ytcp-live]:not([ytcp-live-chathidden]) #ytcp-chat-toggle {
+  top: calc(var(--ytcp-live-top) + 56px);
+  right: calc(var(--ytcp-live-chat-w, 340px) - 44px);
+}
+html[ytcp-live][ytcp-live-left]:not([ytcp-live-chathidden]) #ytcp-chat-toggle {
+  right: auto;
+  left: 10px;
+}
+/* czat schowany: strzałka przy krawędzi ekranu */
+html[ytcp-live][ytcp-live-chathidden] #ytcp-chat-toggle { right: 10px; }
+html[ytcp-live][ytcp-live-chathidden][ytcp-live-left] #ytcp-chat-toggle { right: auto; left: 10px; }
+
+/* układ live: przycisk trybu kinowego YouTube jest ukryty (układ sam decyduje o widoku) */
+html[ytcp-live] #movie_player .ytp-size-button,
+html[ytcp-live] .ytp-right-controls .ytp-size-button { display: none !important; }
+
+/* układ live: bez przycisku „Ustaw film na cały ekran” */
+html[ytcp-live] #ytcp-player-btn, html[ytcp-live] #ytcp-center-btn { display: none !important; }

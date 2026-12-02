@@ -1,0 +1,63 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_extName__",
+  "version": "4.4",
+  "description": "__MSG_extDesc__",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://returnyoutubedislikeapi.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "TubeControl",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "bridge.js",
+        "dislikes.js",
+        "filter.js"
+      ],
+      "css": [
+        "styles.css"
+      ],
+      "run_at": "document_start",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "main.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": false
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_page": "popup.html",
+  "short_name": "TubeControl",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAkry37YpNA/YQVfNe38X3lWb5azYNMKCZzObFrj7YzcngB2ZxuxcmoqXKJHzPmjsj85ZTJOVqrcbDI3AK9B7izNEsFSsdsQmd7Gl5u2oluV8ePL7ChMYLNdk+XF/Yl4Xb2kL2ojybZbOlA9mUGNMzf3Lsfiqa6mYHkjzC2BTrBvqF7kOZtDd8s+gzDCtzJLTxzbf2aaV7jvLGmYtlJ2Ta59GPSQJjIEBXp8irQjO1fBNGJul4gLoayoc9HehXrQNhNT6WXFZIxPC/WgwUoxwQRl67jOd6yQFyuPs2YnE3CCzAwS2+4j4eCGmy3quln+7mGVF2PMbqUF1rVxCh/YUTUQIDAQAB",
+  "default_locale": "en"
+}

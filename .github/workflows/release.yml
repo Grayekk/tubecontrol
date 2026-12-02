@@ -1,0 +1,51 @@
+# Gdy zmieni się wersja w manifest.json, automatycznie powstaje nowe wydanie (Release)
+# z gotową paczką .zip do zainstalowania w przeglądarce.
+name: Release
+
+on:
+  push:
+    branches: [main]
+    paths: [manifest.json]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Odczytaj wersję z manifest.json
+        id: v
+        run: echo "version=$(jq -r .version manifest.json)" >> "$GITHUB_OUTPUT"
+
+      - name: Sprawdź, czy wydanie już istnieje
+        id: exists
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "v${{ steps.v.outputs.version }}" >/dev/null 2>&1; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Spakuj wtyczkę
+        if: steps.exists.outputs.skip == 'false'
+        run: |
+          zip -r "tubecontrol-v${{ steps.v.outputs.version }}.zip" \
+            manifest.json *.js *.html *.css icons _locales
+
+      - name: Utwórz wydanie
+        if: steps.exists.outputs.skip == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v${{ steps.v.outputs.version }}" \
+            "tubecontrol-v${{ steps.v.outputs.version }}.zip" \
+            --title "TubeControl v${{ steps.v.outputs.version }}" \
+            --generate-notes
