@@ -76,6 +76,12 @@ Download the newer package from [Releases](https://github.com/Grayekk/tubecontro
 
 ---
 
+## 🐞 Something stopped working?
+
+YouTube changes its site often, so features can break overnight. Click **“Something broken? Report a problem”** at the bottom of the extension popup – it opens a [report form](https://github.com/Grayekk/tubecontrol/issues/new?template=bug_report.yml) with the extension and browser version already filled in. See [**CHANGELOG.md**](CHANGELOG.md) for what changed in each version.
+
+---
+
 ## 🔒 Privacy
 
 - The extension **collects no data** and sends nothing anywhere.

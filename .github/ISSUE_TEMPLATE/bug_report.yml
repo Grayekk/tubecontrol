@@ -1,0 +1,84 @@
+name: 🐞 Coś przestało działać
+description: Funkcja nie działa – często dlatego, że YouTube zmienił swoją stronę.
+title: "[Błąd] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Dzięki za zgłoszenie! YouTube często zmienia swoją stronę, więc funkcje czasem przestają działać z dnia na dzień.
+        Najszybciej zgłosisz problem przyciskiem **„Coś nie działa? Zgłoś problem”** na dole okienka wtyczki – wersja i przeglądarka wpiszą się same.
+        *You can write in English too.*
+
+  - type: dropdown
+    id: feature
+    attributes:
+      label: Która funkcja nie działa?
+      options:
+        - Prędkość / prędkość dla kanału
+        - Domyślna jakość
+        - Blokada autostartu / pauza po zmianie karty / jeden film naraz
+        - Tryb kinowy / powiększony tryb kinowy
+        - Miniodtwarzacz
+        - Układ transmisji jak na Twitchu
+        - Łapki w dół / kolory łapek
+        - Komentarze od najnowszych / dokładna data
+        - Czarna lista (kanały, słowa)
+        - Ukrywanie elementów
+        - Kolory YouTube
+        - Układ siatki
+        - Okienko / panel ustawień wtyczki
+        - Inna / nie wiem
+    validations:
+      required: true
+
+  - type: textarea
+    id: what
+    attributes:
+      label: Co się dzieje?
+      description: Co powinno się stać, a co dzieje się zamiast tego?
+      placeholder: Np. „Miniodtwarzacz nie pojawia się po przewinięciu w dół, od wczoraj”.
+    validations:
+      required: true
+
+  - type: input
+    id: url
+    attributes:
+      label: Link do filmu / strony YouTube (jeśli dotyczy)
+      placeholder: https://www.youtube.com/watch?v=...
+
+  - type: input
+    id: since
+    attributes:
+      label: Od kiedy?
+      placeholder: Np. od wczoraj / od aktualizacji wtyczki / zawsze
+
+  - type: input
+    id: version
+    attributes:
+      label: Wersja TubeControl
+      description: Widać ją na stronie rozszerzeń (brave://extensions, chrome://extensions).
+      placeholder: "4.4"
+    validations:
+      required: true
+
+  - type: input
+    id: browser
+    attributes:
+      label: Przeglądarka i system
+      placeholder: Np. Brave 1.73 / Windows 11
+
+  - type: textarea
+    id: console
+    attributes:
+      label: Błędy z konsoli (opcjonalnie)
+      description: Na stronie YouTube naciśnij F12 → zakładka „Console” i wklej czerwone błędy. Zrzut ekranu też bardzo pomaga.
+      render: text
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Sprawdzone
+      options:
+        - label: Odświeżyłem(-am) stronę YouTube (F5) i problem nadal występuje.
+        - label: Mam najnowszą wersję z zakładki Releases.

@@ -1,0 +1,31 @@
+# Lista zmian
+
+Wszystkie ważniejsze zmiany w TubeControl. Format oparty na [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/).
+
+> **Jak dopisywać:** zmiany zapisuj w sekcji **[Nieopublikowane]**. Przy wydaniu zmień jej nagłówek na `## [X.Y] – RRRR-MM-DD`
+> (taki sam numer jak `"version"` w `manifest.json`) i dodaj nad nią nową, pustą sekcję **[Nieopublikowane]**.
+> Opis z tej sekcji trafi automatycznie do wydania na GitHubie.
+>
+> Kategorie: **Dodano** · **Zmieniono** · **Naprawiono** (w tym „YouTube zmienił stronę”) · **Usunięto**.
+
+## [Nieopublikowane]
+
+### Dodano
+- Link **„Coś nie działa? Zgłoś problem”** na dole okienka wtyczki – otwiera formularz na GitHubie z wpisaną wersją wtyczki i przeglądarki.
+- Szablony zgłoszeń w Issues: „Coś przestało działać” i „Pomysł na funkcję”.
+- Ten plik z listą zmian; wydania na GitHubie biorą opis stąd.
+
+## [4.4] – 2026-12-02
+
+Pierwsza wersja opublikowana na GitHubie. Wcześniejsze wersje (1.0–4.3) powstawały lokalnie, bez publicznej historii zmian.
+
+### Funkcje w tej wersji
+- **Odtwarzanie:** domyślna prędkość i prędkość dla kanału, domyślna jakość, blokada autostartu (z wyjątkami dla playlist), pauza po przełączeniu karty i wznowienie po powrocie, jeden film naraz, przyciemnienie zatrzymanego filmu.
+- **Widok:** zawsze tryb kinowy i powiększony tryb kinowy, miniodtwarzacz (5 rozmiarów, 4 położenia), transmisje na żywo w układzie jak na Twitchu, układ siatki.
+- **Łapki i informacje:** łapki w dół (Return YouTube Dislike), własne kolory łapek, komentarze od najnowszych, dokładna data publikacji.
+- **Czarna lista i ukrywanie:** blokowanie kanałów i słów w tytułach, ukrywanie Shorts, gier, komentarzy, proponowanych, ekranów końcowych, czatu, przycisków pod filmem i innych elementów.
+- **Kolory YouTube:** własny kolor dla każdego elementu i gotowe zestawy.
+- **Ustawienia:** szybkie okienko i pełny panel z wyszukiwarką, eksport/import, przywracanie domyślnych, 9 języków.
+
+[Nieopublikowane]: https://github.com/Grayekk/tubecontrol/compare/v4.4...HEAD
+[4.4]: https://github.com/Grayekk/tubecontrol/releases/tag/v4.4

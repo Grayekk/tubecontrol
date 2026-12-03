@@ -76,6 +76,12 @@ Pobierz nowszą paczkę z [Releases](https://github.com/Grayekk/tubecontrol/rele
 
 ---
 
+## 🐞 Coś przestało działać?
+
+YouTube często zmienia swoją stronę, więc funkcje mogą nagle przestać działać. Kliknij **„Coś nie działa? Zgłoś problem”** na dole okienka wtyczki – otworzy się [formularz zgłoszenia](https://github.com/Grayekk/tubecontrol/issues/new?template=bug_report.yml) z wpisaną wersją wtyczki i przeglądarki. Co się zmieniło w kolejnych wersjach – zobacz [**CHANGELOG.md**](CHANGELOG.md).
+
+---
+
 ## 🔒 Prywatność
 
 - Wtyczka **nie zbiera żadnych danych** i nie wysyła ich nigdzie.
@@ -106,6 +112,7 @@ Pobierz nowszą paczkę z [Releases](https://github.com/Grayekk/tubecontrol/rele
 Po wprowadzeniu poprawek kliknij dwukrotnie **`aktualizuj.bat`** – skrypt pokaże zmienione pliki, zapyta o krótki opis i wyśle wszystko na GitHub.
 
 Gdy dodatkowo podbijesz `"version"` w `manifest.json`, GitHub Actions **samo utworzy nowe wydanie** z gotową paczką `.zip`.
+Opis wydania jest brany z sekcji o tym numerze w [`CHANGELOG.md`](CHANGELOG.md) – dopisuj tam zmiany na bieżąco w sekcji „Nieopublikowane”.
 
 ---
 

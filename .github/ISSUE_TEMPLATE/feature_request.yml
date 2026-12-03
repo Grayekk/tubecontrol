@@ -1,0 +1,17 @@
+name: 💡 Pomysł na funkcję
+description: Zaproponuj nową opcję albo ulepszenie.
+title: "[Pomysł] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Czego brakuje?
+      description: Opisz, co chcesz móc zrobić i dlaczego.
+    validations:
+      required: true
+  - type: textarea
+    id: how
+    attributes:
+      label: Jak to mogłoby działać?
+      description: Np. nowy przełącznik w sekcji „Widok”, skrót klawiszowy…

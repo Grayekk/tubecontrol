@@ -40,12 +40,29 @@ jobs:
           zip -r "tubecontrol-v${{ steps.v.outputs.version }}.zip" \
             manifest.json *.js *.html *.css icons _locales
 
+      - name: Wyciągnij opis wersji z CHANGELOG.md
+        if: steps.exists.outputs.skip == 'false'
+        run: |
+          # sekcja od "## [X.Y]" do następnego nagłówka "## [" (bez linków na końcu pliku)
+          awk -v v="${{ steps.v.outputs.version }}" '
+            /^## \[/ { inside = (index($0, "## [" v "]") == 1); next }
+            /^\[[^]]+\]: http/ { next }
+            inside { print }
+          ' CHANGELOG.md > notes.md || true
+          if grep -q '[^[:space:]]' notes.md 2>/dev/null; then
+            echo "Opis wydania wzięty z CHANGELOG.md"
+          else
+            echo "::warning::Brak sekcji [${{ steps.v.outputs.version }}] w CHANGELOG.md – opis zostanie wygenerowany z commitów"
+            rm -f notes.md
+          fi
+
       - name: Utwórz wydanie
         if: steps.exists.outputs.skip == 'false'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          if [ -f notes.md ]; then NOTES=(--notes-file notes.md); else NOTES=(--generate-notes); fi
           gh release create "v${{ steps.v.outputs.version }}" \
             "tubecontrol-v${{ steps.v.outputs.version }}.zip" \
             --title "TubeControl v${{ steps.v.outputs.version }}" \
-            --generate-notes
+            "${NOTES[@]}"

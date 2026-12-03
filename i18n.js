@@ -10,6 +10,8 @@
   const TARGETS = ["en", "de", "es", "fr", "pt", "it", "uk", "ru"];
   const DICT = {
  "en": {
+  "Coś nie działa? Zgłoś problem": "Something broken? Report a problem",
+  "Otwiera formularz zgłoszenia na GitHubie z wpisaną wersją wtyczki i przeglądarki": "Opens a report form on GitHub with the extension and browser version filled in",
   "Pełne ustawienia": "All settings",
   "Wszystkie ustawienia wtyczki w jednym miejscu. Zmiany zapisują się od razu i działają na otwartych kartach YouTube – nie trzeba nic odświeżać.": "All extension settings in one place. Changes are saved instantly and apply to open YouTube tabs – no refresh needed.",
   "Wszystkie": "All",
@@ -237,6 +239,8 @@
   "Też gdy przejdziesz do innego programu": "Also when you switch to another app"
  },
  "de": {
+  "Coś nie działa? Zgłoś problem": "Etwas funktioniert nicht? Problem melden",
+  "Otwiera formularz zgłoszenia na GitHubie z wpisaną wersją wtyczki i przeglądarki": "Öffnet ein Meldeformular auf GitHub mit eingetragener Erweiterungs- und Browserversion",
   "Pełne ustawienia": "Alle Einstellungen",
   "Wszystkie ustawienia wtyczki w jednym miejscu. Zmiany zapisują się od razu i działają na otwartych kartach YouTube – nie trzeba nic odświeżać.": "Alle Einstellungen der Erweiterung an einem Ort. Änderungen werden sofort gespeichert und gelten für offene YouTube-Tabs – kein Neuladen nötig.",
   "Wszystkie": "Alle",
@@ -464,6 +468,8 @@
   "Też gdy przejdziesz do innego programu": "Auch beim Wechsel zu einem anderen Programm"
  },
  "es": {
+  "Coś nie działa? Zgłoś problem": "¿Algo no funciona? Informar de un problema",
+  "Otwiera formularz zgłoszenia na GitHubie z wpisaną wersją wtyczki i przeglądarki": "Abre un formulario en GitHub con la versión de la extensión y del navegador ya rellenada",
   "Pełne ustawienia": "Todos los ajustes",
   "Wszystkie ustawienia wtyczki w jednym miejscu. Zmiany zapisują się od razu i działają na otwartych kartach YouTube – nie trzeba nic odświeżać.": "Todos los ajustes de la extensión en un solo lugar. Los cambios se guardan al instante y se aplican a las pestañas de YouTube abiertas, sin recargar.",
   "Wszystkie": "Todo",
@@ -691,6 +697,8 @@
   "Też gdy przejdziesz do innego programu": "También al cambiar a otro programa"
  },
  "fr": {
+  "Coś nie działa? Zgłoś problem": "Quelque chose ne marche pas ? Signaler un problème",
+  "Otwiera formularz zgłoszenia na GitHubie z wpisaną wersją wtyczki i przeglądarki": "Ouvre un formulaire sur GitHub avec la version de l'extension et du navigateur déjà remplie",
   "Pełne ustawienia": "Tous les réglages",
   "Wszystkie ustawienia wtyczki w jednym miejscu. Zmiany zapisują się od razu i działają na otwartych kartach YouTube – nie trzeba nic odświeżać.": "Tous les réglages de l'extension au même endroit. Les modifications sont enregistrées immédiatement et s'appliquent aux onglets YouTube ouverts – inutile de recharger.",
   "Wszystkie": "Tout",
@@ -918,6 +926,8 @@
   "Też gdy przejdziesz do innego programu": "Aussi quand vous passez à une autre application"
  },
  "pt": {
+  "Coś nie działa? Zgłoś problem": "Algo não funciona? Relatar um problema",
+  "Otwiera formularz zgłoszenia na GitHubie z wpisaną wersją wtyczki i przeglądarki": "Abre um formulário no GitHub com a versão da extensão e do navegador já preenchida",
   "Pełne ustawienia": "Todas as configurações",
   "Wszystkie ustawienia wtyczki w jednym miejscu. Zmiany zapisują się od razu i działają na otwartych kartach YouTube – nie trzeba nic odświeżać.": "Todas as configurações da extensão em um só lugar. As alterações são salvas na hora e valem para as abas do YouTube abertas – sem recarregar.",
   "Wszystkie": "Tudo",
@@ -1145,6 +1155,8 @@
   "Też gdy przejdziesz do innego programu": "Também ao trocar para outro programa"
  },
  "it": {
+  "Coś nie działa? Zgłoś problem": "Qualcosa non funziona? Segnala un problema",
+  "Otwiera formularz zgłoszenia na GitHubie z wpisaną wersją wtyczki i przeglądarki": "Apre un modulo su GitHub con la versione dell'estensione e del browser già compilata",
   "Pełne ustawienia": "Tutte le impostazioni",
   "Wszystkie ustawienia wtyczki w jednym miejscu. Zmiany zapisują się od razu i działają na otwartych kartach YouTube – nie trzeba nic odświeżać.": "Tutte le impostazioni dell'estensione in un unico posto. Le modifiche vengono salvate subito e valgono per le schede di YouTube aperte, senza ricaricare.",
   "Wszystkie": "Tutto",
@@ -1372,6 +1384,8 @@
   "Też gdy przejdziesz do innego programu": "Anche quando passi a un altro programma"
  },
  "uk": {
+  "Coś nie działa? Zgłoś problem": "Щось не працює? Повідомити про проблему",
+  "Otwiera formularz zgłoszenia na GitHubie z wpisaną wersją wtyczki i przeglądarki": "Відкриває форму на GitHub із уже вказаною версією розширення та браузера",
   "Pełne ustawienia": "Усі налаштування",
   "Wszystkie ustawienia wtyczki w jednym miejscu. Zmiany zapisują się od razu i działają na otwartych kartach YouTube – nie trzeba nic odświeżać.": "Усі налаштування розширення в одному місці. Зміни зберігаються одразу й діють на відкритих вкладках YouTube – нічого не треба оновлювати.",
   "Wszystkie": "Усе",
@@ -1599,6 +1613,8 @@
   "Też gdy przejdziesz do innego programu": "Також коли переходите до іншої програми"
  },
  "ru": {
+  "Coś nie działa? Zgłoś problem": "Что-то не работает? Сообщить о проблеме",
+  "Otwiera formularz zgłoszenia na GitHubie z wpisaną wersją wtyczki i przeglądarki": "Открывает форму на GitHub с уже указанной версией расширения и браузера",
   "Pełne ustawienia": "Все настройки",
   "Wszystkie ustawienia wtyczki w jednym miejscu. Zmiany zapisują się od razu i działają na otwartych kartach YouTube – nie trzeba nic odświeżać.": "Все настройки расширения в одном месте. Изменения сохраняются сразу и действуют на открытых вкладках YouTube – ничего не нужно обновлять.",
   "Wszystkie": "Все",

@@ -963,3 +963,22 @@ document.querySelectorAll('input[type=range]').forEach((r) => {
   r.addEventListener('input', () => paintRange(r));
 });
 setTimeout(() => document.querySelectorAll('input[type=range]').forEach(paintRange), 200);
+
+// „Coś nie działa? Zgłoś problem” – formularz na GitHubie z wpisaną wersją i przeglądarką
+// (dane trafiają tylko do adresu strony, którą użytkownik sam otwiera i może przejrzeć przed wysłaniem)
+(() => {
+  const a = document.getElementById('reportBug');
+  if (!a) return;
+  const ua = navigator.userAgentData;
+  const brands = ua && ua.brands ? ua.brands.filter(b => !/Not.?A.?Brand|Chromium/i.test(b.brand)) : [];
+  const brand = brands.length ? brands.map(b => b.brand + ' ' + b.version).join(', ') : '';
+  const chromeVer = (navigator.userAgent.match(/Chrome\/([\d.]+)/) || [])[1] || '';
+  const os = (ua && ua.platform) || navigator.platform || '';
+  const browser = [brand || (navigator.brave ? 'Brave' : ''), chromeVer && 'Chromium ' + chromeVer, os].filter(Boolean).join(' / ');
+  const p = new URLSearchParams({
+    template: 'bug_report.yml',
+    version: chrome.runtime.getManifest().version,
+    browser
+  });
+  a.href = 'https://github.com/Grayekk/tubecontrol/issues/new?' + p.toString();
+})();
