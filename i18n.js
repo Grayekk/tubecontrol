@@ -10,6 +10,11 @@
   const TARGETS = ["en", "de", "es", "fr", "pt", "it", "uk", "ru"];
   const DICT = {
  "en": {
+  "Aktualna": "Up to date",
+  "Nowa wersja": "New version",
+  "Nie sprawdzono": "Not checked",
+  "Masz najnowszą wersję – kliknij, aby sprawdzić ponownie": "You have the latest version – click to check again",
+  "Nie udało się sprawdzić – kliknij, aby spróbować ponownie": "Couldn't check – click to try again",
   "Dostępna nowa wersja": "New version available",
   "Pobierz": "Download",
   "Co nowego": "What's new",
@@ -249,6 +254,11 @@
   "Też gdy przejdziesz do innego programu": "Also when you switch to another app"
  },
  "de": {
+  "Aktualna": "Aktuell",
+  "Nowa wersja": "Neue Version",
+  "Nie sprawdzono": "Nicht geprüft",
+  "Masz najnowszą wersję – kliknij, aby sprawdzić ponownie": "Du hast die neueste Version – klicken, um erneut zu prüfen",
+  "Nie udało się sprawdzić – kliknij, aby spróbować ponownie": "Prüfung fehlgeschlagen – klicken, um es erneut zu versuchen",
   "Dostępna nowa wersja": "Neue Version verfügbar",
   "Pobierz": "Herunterladen",
   "Co nowego": "Was ist neu",
@@ -488,6 +498,11 @@
   "Też gdy przejdziesz do innego programu": "Auch beim Wechsel zu einem anderen Programm"
  },
  "es": {
+  "Aktualna": "Actualizada",
+  "Nowa wersja": "Nueva versión",
+  "Nie sprawdzono": "Sin comprobar",
+  "Masz najnowszą wersję – kliknij, aby sprawdzić ponownie": "Tienes la última versión – haz clic para comprobar de nuevo",
+  "Nie udało się sprawdzić – kliknij, aby spróbować ponownie": "No se pudo comprobar – haz clic para reintentar",
   "Dostępna nowa wersja": "Nueva versión disponible",
   "Pobierz": "Descargar",
   "Co nowego": "Novedades",
@@ -727,6 +742,11 @@
   "Też gdy przejdziesz do innego programu": "También al cambiar a otro programa"
  },
  "fr": {
+  "Aktualna": "À jour",
+  "Nowa wersja": "Nouvelle version",
+  "Nie sprawdzono": "Non vérifié",
+  "Masz najnowszą wersję – kliknij, aby sprawdzić ponownie": "Vous avez la dernière version – cliquez pour revérifier",
+  "Nie udało się sprawdzić – kliknij, aby spróbować ponownie": "Vérification impossible – cliquez pour réessayer",
   "Dostępna nowa wersja": "Nouvelle version disponible",
   "Pobierz": "Télécharger",
   "Co nowego": "Nouveautés",
@@ -966,6 +986,11 @@
   "Też gdy przejdziesz do innego programu": "Aussi quand vous passez à une autre application"
  },
  "pt": {
+  "Aktualna": "Atualizada",
+  "Nowa wersja": "Nova versão",
+  "Nie sprawdzono": "Não verificado",
+  "Masz najnowszą wersję – kliknij, aby sprawdzić ponownie": "Você tem a versão mais recente – clique para verificar de novo",
+  "Nie udało się sprawdzić – kliknij, aby spróbować ponownie": "Não foi possível verificar – clique para tentar de novo",
   "Dostępna nowa wersja": "Nova versão disponível",
   "Pobierz": "Baixar",
   "Co nowego": "Novidades",
@@ -1205,6 +1230,11 @@
   "Też gdy przejdziesz do innego programu": "Também ao trocar para outro programa"
  },
  "it": {
+  "Aktualna": "Aggiornata",
+  "Nowa wersja": "Nuova versione",
+  "Nie sprawdzono": "Non controllato",
+  "Masz najnowszą wersję – kliknij, aby sprawdzić ponownie": "Hai l'ultima versione – clicca per ricontrollare",
+  "Nie udało się sprawdzić – kliknij, aby spróbować ponownie": "Impossibile controllare – clicca per riprovare",
   "Dostępna nowa wersja": "Nuova versione disponibile",
   "Pobierz": "Scarica",
   "Co nowego": "Novità",
@@ -1444,6 +1474,11 @@
   "Też gdy przejdziesz do innego programu": "Anche quando passi a un altro programma"
  },
  "uk": {
+  "Aktualna": "Актуальна",
+  "Nowa wersja": "Нова версія",
+  "Nie sprawdzono": "Не перевірено",
+  "Masz najnowszą wersję – kliknij, aby sprawdzić ponownie": "У вас остання версія – натисніть, щоб перевірити знову",
+  "Nie udało się sprawdzić – kliknij, aby spróbować ponownie": "Не вдалося перевірити – натисніть, щоб спробувати знову",
   "Dostępna nowa wersja": "Доступна нова версія",
   "Pobierz": "Завантажити",
   "Co nowego": "Що нового",
@@ -1683,6 +1718,11 @@
   "Też gdy przejdziesz do innego programu": "Також коли переходите до іншої програми"
  },
  "ru": {
+  "Aktualna": "Актуальна",
+  "Nowa wersja": "Новая версия",
+  "Nie sprawdzono": "Не проверено",
+  "Masz najnowszą wersję – kliknij, aby sprawdzić ponownie": "У вас последняя версия – нажмите, чтобы проверить снова",
+  "Nie udało się sprawdzić – kliknij, aby spróbować ponownie": "Не удалось проверить – нажмите, чтобы попробовать снова",
   "Dostępna nowa wersja": "Доступна новая версия",
   "Pobierz": "Скачать",
   "Co nowego": "Что нового",

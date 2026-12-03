@@ -111,6 +111,7 @@ async function checkUpdate(force) {
     const zip = (rel.assets || []).find((a) => /\.zip$/i.test(a.name));
     await chrome.storage.local.set({
       tcUpdateAt: Date.now(),
+      tcUpdateErr: false,
       tcUpdate: {
         version: String(rel.tag_name || '').replace(/^v/i, ''),
         page: rel.html_url,
@@ -119,7 +120,7 @@ async function checkUpdate(force) {
     });
   } catch (_) {
     // brak sieci / limit GitHuba – spróbujemy przy następnej okazji
-    await chrome.storage.local.set({ tcUpdateAt: Date.now() - UPDATE_EVERY + 60 * 60 * 1000 });
+    await chrome.storage.local.set({ tcUpdateAt: Date.now() - UPDATE_EVERY + 60 * 60 * 1000, tcUpdateErr: true });
   }
   return showUpdateBadge();
 }
@@ -133,9 +134,10 @@ chrome.alarms.onAlarm.addListener((a) => { if (a.name === 'tc-update') checkUpda
 chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
   if (msg?.type !== 'tc-check-update') return;
   checkUpdate(!!msg.force).then(async () => {
-    const { tcUpdate } = await chrome.storage.local.get('tcUpdate');
+    const { tcUpdate, tcUpdateErr } = await chrome.storage.local.get(['tcUpdate', 'tcUpdateErr']);
     const has = !!(tcUpdate && isNewer(tcUpdate.version, chrome.runtime.getManifest().version));
-    sendResponse({ ok: true, update: has ? tcUpdate : null });
+    // ok = wiemy na pewno (ostatnie sprawdzenie się udało albo znamy już nowszą wersję)
+    sendResponse({ ok: has || (!!tcUpdate && !tcUpdateErr), update: has ? tcUpdate : null });
   });
   return true;
 });

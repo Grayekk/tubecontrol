@@ -983,33 +983,53 @@ setTimeout(() => document.querySelectorAll('input[type=range]').forEach(paintRan
   a.href = 'https://github.com/Grayekk/tubecontrol/issues/new?' + p.toString();
 })();
 
-// Nowa wersja na GitHubie – pasek u góry okienka
+// Status wersji w nagłówku („✓ Aktualna” / „● Nowa wersja”) + pasek z pobieraniem
 (() => {
   const bar = document.getElementById('updateBar');
   const btn = document.getElementById('updCheck');
+  const pill = document.getElementById('updStatus');
   const T = (s) => (window.TC_I18N ? TC_I18N.t(s) : s);
-  const show = (u) => {
-    if (!u) { bar.hidden = true; return; }
-    document.getElementById('updVer').textContent = 'v' + u.version;
-    document.getElementById('updZip').href = u.zip;
-    document.getElementById('updPage').href = u.page;
-    bar.hidden = false;
+  const setPill = (cls, text, title) => {
+    pill.className = 'upd-status ' + cls;
+    pill.textContent = T(text);
+    pill.title = T(title);
+    pill.hidden = false;
+  };
+  const show = (r) => {
+    const u = r && r.update;
+    if (u) {
+      document.getElementById('updVer').textContent = 'v' + u.version;
+      document.getElementById('updZip').href = u.zip;
+      document.getElementById('updPage').href = u.page;
+      bar.hidden = false;
+      setPill('new', 'Nowa wersja', 'Dostępna nowa wersja');
+      pill.textContent = T('Nowa wersja') + ' v' + u.version;
+    } else {
+      bar.hidden = true;
+      if (r && r.ok) setPill('ok', 'Aktualna', 'Masz najnowszą wersję – kliknij, aby sprawdzić ponownie');
+      else setPill('err', 'Nie sprawdzono', 'Nie udało się sprawdzić – kliknij, aby spróbować ponownie');
+    }
   };
   const check = (force) => new Promise((res) => {
+    if (force) setPill('busy', 'Sprawdzam…', 'Sprawdzam…');
     chrome.runtime.sendMessage({ type: 'tc-check-update', force }, (r) => {
       void chrome.runtime.lastError;
-      show(r && r.update);
+      show(r);
       res(r);
     });
   });
   document.getElementById('updExt').addEventListener('click', () => {
     chrome.tabs.create({ url: 'chrome://extensions/?id=' + chrome.runtime.id });
   });
+  pill.addEventListener('click', () => {
+    if (!bar.hidden) { bar.scrollIntoView({ block: 'nearest' }); return; }
+    check(true);
+  });
   btn.addEventListener('click', async () => {
     btn.disabled = true;
     btn.textContent = T('Sprawdzam…');
     const r = await check(true);
-    btn.textContent = T(!r ? 'Nie udało się sprawdzić' : r.update ? 'Jest nowa wersja' : 'Masz najnowszą wersję');
+    btn.textContent = T(!(r && r.ok) ? 'Nie udało się sprawdzić' : r.update ? 'Jest nowa wersja' : 'Masz najnowszą wersję');
     setTimeout(() => { btn.textContent = T('Sprawdź aktualizacje'); btn.disabled = false; }, 2500);
   });
   check(false);
