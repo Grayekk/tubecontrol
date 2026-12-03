@@ -73,3 +73,69 @@ chrome.tabs.onRemoved.addListener(async (tabId) => {
     await broadcastOthers(map);
   }
 });
+
+
+// ===== Sprawdzanie aktualizacji (GitHub Releases) =====
+// Wtyczka wgrana z folderu nie aktualizuje się sama, więc raz na kilka godzin pytamy GitHuba
+// o numer najnowszego wydania. Wysyłane jest tylko zwykłe zapytanie o publiczne dane repozytorium.
+const RELEASES_API = 'https://api.github.com/repos/Grayekk/tubecontrol/releases/latest';
+const UPDATE_EVERY = 12 * 60 * 60 * 1000;
+
+function isNewer(remote, local) {
+  const a = String(remote).replace(/^v/i, '').split('.').map(Number);
+  const b = String(local).split('.').map(Number);
+  for (let i = 0; i < Math.max(a.length, b.length); i++) {
+    const x = a[i] || 0, y = b[i] || 0;
+    if (Number.isNaN(x)) return false;
+    if (x !== y) return x > y;
+  }
+  return false;
+}
+
+async function showUpdateBadge() {
+  const { tcUpdate } = await chrome.storage.local.get('tcUpdate');
+  const has = !!(tcUpdate && isNewer(tcUpdate.version, chrome.runtime.getManifest().version));
+  await chrome.action.setBadgeText({ text: has ? 'NEW' : '' });
+  if (has) await chrome.action.setBadgeBackgroundColor({ color: '#d42f26' });
+  if (has && chrome.action.setBadgeTextColor) await chrome.action.setBadgeTextColor({ color: '#ffffff' });
+  await chrome.action.setTitle({ title: has ? 'TubeControl – dostępna wersja ' + tcUpdate.version : 'TubeControl' });
+}
+
+async function checkUpdate(force) {
+  const { tcUpdateAt = 0 } = await chrome.storage.local.get('tcUpdateAt');
+  if (!force && Date.now() - tcUpdateAt < UPDATE_EVERY) return showUpdateBadge();
+  try {
+    const r = await fetch(RELEASES_API, { headers: { Accept: 'application/vnd.github+json' }, cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const rel = await r.json();
+    const zip = (rel.assets || []).find((a) => /\.zip$/i.test(a.name));
+    await chrome.storage.local.set({
+      tcUpdateAt: Date.now(),
+      tcUpdate: {
+        version: String(rel.tag_name || '').replace(/^v/i, ''),
+        page: rel.html_url,
+        zip: zip ? zip.browser_download_url : rel.html_url
+      }
+    });
+  } catch (_) {
+    // brak sieci / limit GitHuba – spróbujemy przy następnej okazji
+    await chrome.storage.local.set({ tcUpdateAt: Date.now() - UPDATE_EVERY + 60 * 60 * 1000 });
+  }
+  return showUpdateBadge();
+}
+
+chrome.runtime.onInstalled.addListener(() => {
+  chrome.alarms.create('tc-update', { periodInMinutes: 6 * 60 });
+  checkUpdate(true);
+});
+chrome.runtime.onStartup.addListener(() => checkUpdate(false));
+chrome.alarms.onAlarm.addListener((a) => { if (a.name === 'tc-update') checkUpdate(false); });
+chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
+  if (msg?.type !== 'tc-check-update') return;
+  checkUpdate(!!msg.force).then(async () => {
+    const { tcUpdate } = await chrome.storage.local.get('tcUpdate');
+    const has = !!(tcUpdate && isNewer(tcUpdate.version, chrome.runtime.getManifest().version));
+    sendResponse({ ok: true, update: has ? tcUpdate : null });
+  });
+  return true;
+});

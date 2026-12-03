@@ -982,3 +982,35 @@ setTimeout(() => document.querySelectorAll('input[type=range]').forEach(paintRan
   });
   a.href = 'https://github.com/Grayekk/tubecontrol/issues/new?' + p.toString();
 })();
+
+// Nowa wersja na GitHubie – pasek u góry okienka
+(() => {
+  const bar = document.getElementById('updateBar');
+  const btn = document.getElementById('updCheck');
+  const T = (s) => (window.TC_I18N ? TC_I18N.t(s) : s);
+  const show = (u) => {
+    if (!u) { bar.hidden = true; return; }
+    document.getElementById('updVer').textContent = 'v' + u.version;
+    document.getElementById('updZip').href = u.zip;
+    document.getElementById('updPage').href = u.page;
+    bar.hidden = false;
+  };
+  const check = (force) => new Promise((res) => {
+    chrome.runtime.sendMessage({ type: 'tc-check-update', force }, (r) => {
+      void chrome.runtime.lastError;
+      show(r && r.update);
+      res(r);
+    });
+  });
+  document.getElementById('updExt').addEventListener('click', () => {
+    chrome.tabs.create({ url: 'chrome://extensions/?id=' + chrome.runtime.id });
+  });
+  btn.addEventListener('click', async () => {
+    btn.disabled = true;
+    btn.textContent = T('Sprawdzam…');
+    const r = await check(true);
+    btn.textContent = T(!r ? 'Nie udało się sprawdzić' : r.update ? 'Jest nowa wersja' : 'Masz najnowszą wersję');
+    setTimeout(() => { btn.textContent = T('Sprawdź aktualizacje'); btn.disabled = false; }, 2500);
+  });
+  check(false);
+})();

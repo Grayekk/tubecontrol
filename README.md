@@ -72,7 +72,7 @@ Prędkość i jakość, blokada autostartu, tryb kinowy, miniodtwarzacz, układ 
 > 💡 Możesz też sklonować repozytorium (`git clone https://github.com/Grayekk/tubecontrol.git`) i załadować folder bezpośrednio.
 
 ### Aktualizacja
-Pobierz nowszą paczkę z [Releases](https://github.com/Grayekk/tubecontrol/releases), podmień pliki w folderze i kliknij ↻ przy wtyczce na stronie rozszerzeń. Ustawienia zostają zachowane.
+Od wersji 4.5 wtyczka sama sprawdza na GitHubie, czy jest nowsza wersja – pokaże wtedy **NEW** na ikonie i pasek z przyciskiem **Pobierz** w okienku. Pobierz nowszą paczkę z [Releases](https://github.com/Grayekk/tubecontrol/releases), podmień pliki w folderze i kliknij ↻ przy wtyczce na stronie rozszerzeń. Ustawienia zostają zachowane.
 
 ---
 
@@ -86,8 +86,10 @@ YouTube często zmienia swoją stronę, więc funkcje mogą nagle przestać dzia
 
 - Wtyczka **nie zbiera żadnych danych** i nie wysyła ich nigdzie.
 - Ustawienia trzymane są w pamięci przeglądarki (`chrome.storage`).
-- Jedyne zewnętrzne zapytanie to pobranie liczby łapek w dół z publicznego API Return YouTube Dislike (tylko identyfikator filmu, tylko gdy funkcja jest włączona).
-- Uprawnienia: `storage` oraz dostęp do `youtube.com` i `returnyoutubedislikeapi.com`.
+- Zewnętrzne zapytania są tylko dwa:
+  - liczba łapek w dół z publicznego API Return YouTube Dislike (tylko identyfikator filmu, tylko gdy funkcja jest włączona),
+  - numer najnowszej wersji z GitHuba (`api.github.com`, mniej więcej co 6–12 godzin) – nie jest przy tym wysyłane nic o Tobie ani o oglądanych filmach.
+- Uprawnienia: `storage`, `alarms` (okresowe sprawdzanie aktualizacji) oraz dostęp do `youtube.com` i `returnyoutubedislikeapi.com`.
 
 ---
 

@@ -72,7 +72,7 @@ Speed and quality, autoplay blocking, theater mode, mini player, Twitch-style li
 > 💡 You can also clone the repository (`git clone https://github.com/Grayekk/tubecontrol.git`) and load the folder directly.
 
 ### Updating
-Download the newer package from [Releases](https://github.com/Grayekk/tubecontrol/releases), replace the files in your folder and click ↻ on the extension card. Your settings are kept.
+Since version 4.5 the extension checks GitHub for a newer version on its own – it shows **NEW** on the icon and a bar with a **Download** button in the popup. Download the newer package from [Releases](https://github.com/Grayekk/tubecontrol/releases), replace the files in your folder and click ↻ on the extension card. Your settings are kept.
 
 ---
 
@@ -86,8 +86,10 @@ YouTube changes its site often, so features can break overnight. Click **“Some
 
 - The extension **collects no data** and sends nothing anywhere.
 - Settings are stored in the browser (`chrome.storage`).
-- The only external request fetches dislike counts from the public Return YouTube Dislike API (video ID only, and only when the feature is on).
-- Permissions: `storage` plus access to `youtube.com` and `returnyoutubedislikeapi.com`.
+- There are only two external requests:
+  - dislike counts from the public Return YouTube Dislike API (video ID only, and only when the feature is on),
+  - the latest version number from GitHub (`api.github.com`, roughly every 6–12 hours) – nothing about you or the videos you watch is sent.
+- Permissions: `storage`, `alarms` (periodic update check) plus access to `youtube.com` and `returnyoutubedislikeapi.com`.
 
 ---
 

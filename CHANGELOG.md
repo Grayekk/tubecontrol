@@ -10,10 +10,17 @@ Wszystkie ważniejsze zmiany w TubeControl. Format oparty na [Keep a Changelog](
 
 ## [Nieopublikowane]
 
+## [4.5] – 2026-12-03
+
 ### Dodano
+- **Powiadomienie o nowej wersji:** wtyczka co kilka godzin sprawdza wydania na GitHubie. Gdy jest nowsza wersja, na ikonie pojawia się **NEW**, a w okienku pasek z przyciskami **Pobierz**, **Co nowego** i **Strona rozszerzeń**.
+- Przycisk **„Sprawdź aktualizacje”** na dole okienka.
 - Link **„Coś nie działa? Zgłoś problem”** na dole okienka wtyczki – otwiera formularz na GitHubie z wpisaną wersją wtyczki i przeglądarki.
 - Szablony zgłoszeń w Issues: „Coś przestało działać” i „Pomysł na funkcję”.
 - Ten plik z listą zmian; wydania na GitHubie biorą opis stąd.
+
+### Zmieniono
+- Nowe uprawnienie `alarms` – do okresowego sprawdzania aktualizacji.
 
 ## [4.4] – 2026-12-02
 
@@ -27,5 +34,6 @@ Pierwsza wersja opublikowana na GitHubie. Wcześniejsze wersje (1.0–4.3) powst
 - **Kolory YouTube:** własny kolor dla każdego elementu i gotowe zestawy.
 - **Ustawienia:** szybkie okienko i pełny panel z wyszukiwarką, eksport/import, przywracanie domyślnych, 9 języków.
 
-[Nieopublikowane]: https://github.com/Grayekk/tubecontrol/compare/v4.4...HEAD
+[Nieopublikowane]: https://github.com/Grayekk/tubecontrol/compare/v4.5...HEAD
+[4.5]: https://github.com/Grayekk/tubecontrol/compare/v4.4...v4.5
 [4.4]: https://github.com/Grayekk/tubecontrol/releases/tag/v4.4
