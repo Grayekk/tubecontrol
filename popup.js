@@ -989,10 +989,13 @@ setTimeout(() => document.querySelectorAll('input[type=range]').forEach(paintRan
   const btn = document.getElementById('updCheck');
   const pill = document.getElementById('updStatus');
   const T = (s) => (window.TC_I18N ? TC_I18N.t(s) : s);
+  // w małym okienku brakuje miejsca w nagłówku: sam znaczek, pełny opis w dymku
+  const compact = !document.body.classList.contains('full');
   const setPill = (cls, text, title) => {
-    pill.className = 'upd-status ' + cls;
-    pill.textContent = T(text);
+    pill.className = 'upd-status ' + cls + (compact ? ' compact' : '');
+    pill.textContent = compact ? '' : T(text);
     pill.title = T(title);
+    pill.setAttribute('aria-label', T(text));
     pill.hidden = false;
   };
   const show = (r) => {
@@ -1003,7 +1006,8 @@ setTimeout(() => document.querySelectorAll('input[type=range]').forEach(paintRan
       document.getElementById('updPage').href = u.page;
       bar.hidden = false;
       setPill('new', 'Nowa wersja', 'Dostępna nowa wersja');
-      pill.textContent = T('Nowa wersja') + ' v' + u.version;
+      if (!compact) pill.textContent = T('Nowa wersja') + ' v' + u.version;
+      pill.title = T('Dostępna nowa wersja') + ' v' + u.version;
     } else {
       bar.hidden = true;
       if (r && r.ok) setPill('ok', 'Aktualna', 'Masz najnowszą wersję – kliknij, aby sprawdzić ponownie');

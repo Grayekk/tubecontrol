@@ -19,6 +19,20 @@ Prędkość i jakość, blokada autostartu, tryb kinowy, miniodtwarzacz, układ 
 
 ---
 
+## 📸 Zrzuty ekranu
+
+<p align="center">
+  <img src="docs/screenshots/popup-pl.png" width="300" alt="Okienko wtyczki">
+  &nbsp;&nbsp;
+  <img src="docs/screenshots/update-pl.png" width="300" alt="Powiadomienie o nowej wersji">
+</p>
+
+<p align="center"><img src="docs/screenshots/settings-pl.png" width="900" alt="Pełny panel ustawień"></p>
+
+<p align="center"><sub>Od lewej: szybkie okienko · powiadomienie o nowej wersji · pełny panel ustawień z wyszukiwarką</sub></p>
+
+---
+
 ## ✨ Funkcje
 
 ### ▶️ Odtwarzanie
@@ -56,6 +70,12 @@ Prędkość i jakość, blokada autostartu, tryb kinowy, miniodtwarzacz, układ 
 - **Eksport / import** ustawień do pliku i **przywracanie domyślnych**.
 - **9 języków**: polski, angielski, niemiecki, hiszpański, francuski, portugalski, włoski, ukraiński, rosyjski.
 
+### 🔄 Aktualizacje i zgłoszenia
+- **Status wersji w nagłówku** – zielone **✓ Aktualna** albo czerwona kropka, gdy na GitHubie jest nowsza wersja (wtedy też **NEW** na ikonie).
+- **Pasek „Dostępna nowa wersja”** z przyciskami *Pobierz*, *Co nowego* i *Strona rozszerzeń*.
+- **Samo-przeładowanie** – gdy w folderze wtyczki pojawią się nowe pliki z wyższą wersją, wtyczka przeładuje się sama w ciągu pół minuty.
+- **„Coś nie działa? Zgłoś problem”** – formularz na GitHubie z wpisaną wersją wtyczki i przeglądarki.
+
 ---
 
 ## 📦 Instalacja
@@ -72,7 +92,12 @@ Prędkość i jakość, blokada autostartu, tryb kinowy, miniodtwarzacz, układ 
 > 💡 Możesz też sklonować repozytorium (`git clone https://github.com/Grayekk/tubecontrol.git`) i załadować folder bezpośrednio.
 
 ### Aktualizacja
-Od wersji 4.5 wtyczka sama sprawdza na GitHubie, czy jest nowsza wersja – pokaże wtedy **NEW** na ikonie i pasek z przyciskiem **Pobierz** w okienku. Pobierz nowszą paczkę z [Releases](https://github.com/Grayekk/tubecontrol/releases), podmień pliki w folderze i kliknij ↻ przy wtyczce na stronie rozszerzeń. Ustawienia zostają zachowane.
+1. Gdy wyjdzie nowa wersja, na ikonie pojawi się **NEW**, a w okienku pasek z przyciskiem **Pobierz** (wtyczka sprawdza GitHub sama, od wersji 4.5).
+2. Rozpakuj pobraną paczkę **do tego samego folderu** i podmień pliki.
+3. To wszystko – od wersji 4.7 wtyczka zauważy nowe pliki i **przeładuje się sama** w ciągu pół minuty. Ustawienia zostają zachowane.
+
+> Otwarte karty YouTube działają na starej wersji do odświeżenia (F5). Wersje sprzed 4.7 trzeba jednorazowo przeładować ręcznie (↻ na stronie rozszerzeń).
+> W pełni automatyczna aktualizacja (bez pobierania) jest możliwa tylko dla wtyczek ze sklepu Chrome Web Store.
 
 ---
 
@@ -102,10 +127,13 @@ YouTube często zmienia swoją stronę, więc funkcje mogą nagle przestać dzia
 | `filter.js` | Czarna lista kanałów i słów |
 | `dislikes.js` | Wyświetlanie łapek w dół |
 | `bridge.js` | Most między ustawieniami a stroną YouTube |
-| `background.js` | Service worker: API łapek, „jeden film naraz” |
+| `background.js` | Service worker: API łapek, „jeden film naraz”, sprawdzanie aktualizacji, samo-przeładowanie |
 | `popup.html` / `popup.js` | Okienko i pełny panel ustawień |
 | `i18n.js`, `_locales/` | Tłumaczenia |
 | `styles.css` | Style wstrzykiwane na YouTube |
+| `CHANGELOG.md` | Lista zmian w kolejnych wersjach |
+| `docs/screenshots/` | Zrzuty ekranu do README |
+| `.github/` | Automatyczne wydania (Actions) i szablony zgłoszeń |
 
 ---
 
@@ -115,6 +143,8 @@ Po wprowadzeniu poprawek kliknij dwukrotnie **`aktualizuj.bat`** – skrypt poka
 
 Gdy dodatkowo podbijesz `"version"` w `manifest.json`, GitHub Actions **samo utworzy nowe wydanie** z gotową paczką `.zip`.
 Opis wydania jest brany z sekcji o tym numerze w [`CHANGELOG.md`](CHANGELOG.md) – dopisuj tam zmiany na bieżąco w sekcji „Nieopublikowane”.
+
+Wtyczka wgrana z tego folderu **przeładuje się u Ciebie sama** w ciągu pół minuty od zmiany `"version"` – nie trzeba klikać ↻. Drobne poprawki bez zmiany wersji nadal wymagają ↻.
 
 ---
 

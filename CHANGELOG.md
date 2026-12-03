@@ -10,6 +10,16 @@ Wszystkie ważniejsze zmiany w TubeControl. Format oparty na [Keep a Changelog](
 
 ## [Nieopublikowane]
 
+## [4.7] – 2026-12-03
+
+### Dodano
+- **Samo-przeładowanie:** wtyczka wgrana z folderu co pół minuty sprawdza `manifest.json` na dysku. Gdy wersja jest inna (rozpakowana nowa paczka, zmiany autora), przeładowuje się sama – bez klikania ↻.
+- Zrzuty ekranu w README (PL i EN).
+
+### Zmieniono
+- W małym okienku status wersji to sam znaczek (✓ albo czerwona kropka), żeby nie wypychał przycisku „Pełne ustawienia”. Pełny opis w dymku i w pełnych ustawieniach.
+- Instrukcja w pasku „Dostępna nowa wersja” nie każe już klikać ↻.
+
 ## [4.6] – 2026-12-03
 
 ### Dodano
@@ -42,7 +52,8 @@ Pierwsza wersja opublikowana na GitHubie. Wcześniejsze wersje (1.0–4.3) powst
 - **Kolory YouTube:** własny kolor dla każdego elementu i gotowe zestawy.
 - **Ustawienia:** szybkie okienko i pełny panel z wyszukiwarką, eksport/import, przywracanie domyślnych, 9 języków.
 
-[Nieopublikowane]: https://github.com/Grayekk/tubecontrol/compare/v4.6...HEAD
+[Nieopublikowane]: https://github.com/Grayekk/tubecontrol/compare/v4.7...HEAD
+[4.7]: https://github.com/Grayekk/tubecontrol/compare/v4.6...v4.7
 [4.6]: https://github.com/Grayekk/tubecontrol/compare/v4.5...v4.6
 [4.5]: https://github.com/Grayekk/tubecontrol/compare/v4.4...v4.5
 [4.4]: https://github.com/Grayekk/tubecontrol/releases/tag/v4.4

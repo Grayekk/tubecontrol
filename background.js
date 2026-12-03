@@ -125,14 +125,42 @@ async function checkUpdate(force) {
   return showUpdateBadge();
 }
 
-chrome.runtime.onInstalled.addListener(() => {
+// ===== Samo-przeładowanie wtyczki wgranej z folderu =====
+// Gdy w folderze wtyczki pojawi się inna wersja w manifest.json (rozpakowana nowa paczka, git pull,
+// zmiany autora), wtyczka przeładowuje się sama – bez klikania ↻ na stronie rozszerzeń.
+// Działa tylko dla wtyczek wgranych przez „Załaduj rozpakowane” (tylko one czytają pliki prosto z dysku).
+async function reloadIfFolderChanged() {
+  try {
+    const self = await chrome.management.getSelf();
+    if (self.installType !== 'development') return;
+    const r = await fetch(chrome.runtime.getURL('manifest.json') + '?t=' + Date.now(), { cache: 'no-store' });
+    const disk = await r.json();
+    if (disk.version && disk.version !== chrome.runtime.getManifest().version) chrome.runtime.reload();
+  } catch (_) {
+    // plik w trakcie podmiany albo chwilowo nieczytelny – spróbujemy przy następnym sprawdzeniu
+  }
+}
+
+function setupAlarms() {
   chrome.alarms.create('tc-update', { periodInMinutes: 6 * 60 });
+  chrome.alarms.create('tc-selfreload', { periodInMinutes: 0.5 });
+}
+chrome.runtime.onInstalled.addListener(() => {
+  setupAlarms();
   checkUpdate(true);
 });
-chrome.runtime.onStartup.addListener(() => checkUpdate(false));
-chrome.alarms.onAlarm.addListener((a) => { if (a.name === 'tc-update') checkUpdate(false); });
+chrome.runtime.onStartup.addListener(() => {
+  setupAlarms();
+  checkUpdate(false);
+  reloadIfFolderChanged();
+});
+chrome.alarms.onAlarm.addListener((a) => {
+  if (a.name === 'tc-update') checkUpdate(false);
+  else if (a.name === 'tc-selfreload') reloadIfFolderChanged();
+});
 chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
   if (msg?.type !== 'tc-check-update') return;
+  reloadIfFolderChanged();
   checkUpdate(!!msg.force).then(async () => {
     const { tcUpdate, tcUpdateErr } = await chrome.storage.local.get(['tcUpdate', 'tcUpdateErr']);
     const has = !!(tcUpdate && isNewer(tcUpdate.version, chrome.runtime.getManifest().version));

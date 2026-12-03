@@ -19,6 +19,20 @@ Speed and quality, autoplay blocking, theater mode, mini player, Twitch-style li
 
 ---
 
+## 📸 Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/popup-en.png" width="300" alt="Extension popup">
+  &nbsp;&nbsp;
+  <img src="docs/screenshots/update-en.png" width="300" alt="New version notice">
+</p>
+
+<p align="center"><img src="docs/screenshots/settings-en.png" width="900" alt="Full settings page"></p>
+
+<p align="center"><sub>Left to right: quick popup · new version notice · full settings page with search</sub></p>
+
+---
+
 ## ✨ Features
 
 ### ▶️ Playback
@@ -56,6 +70,12 @@ Speed and quality, autoplay blocking, theater mode, mini player, Twitch-style li
 - **Export / import** settings to a file and **restore defaults**.
 - **9 languages**: Polish, English, German, Spanish, French, Portuguese, Italian, Ukrainian, Russian.
 
+### 🔄 Updates and bug reports
+- **Version status in the header** – a green **✓ Up to date** or a red dot when GitHub has a newer version (plus **NEW** on the icon).
+- **“New version available” bar** with *Download*, *What's new* and *Extensions page* buttons.
+- **Self-reload** – when newer files appear in the extension folder, the extension reloads itself within half a minute.
+- **“Something broken? Report a problem”** – a GitHub form with the extension and browser version filled in.
+
 ---
 
 ## 📦 Installation
@@ -72,7 +92,12 @@ Speed and quality, autoplay blocking, theater mode, mini player, Twitch-style li
 > 💡 You can also clone the repository (`git clone https://github.com/Grayekk/tubecontrol.git`) and load the folder directly.
 
 ### Updating
-Since version 4.5 the extension checks GitHub for a newer version on its own – it shows **NEW** on the icon and a bar with a **Download** button in the popup. Download the newer package from [Releases](https://github.com/Grayekk/tubecontrol/releases), replace the files in your folder and click ↻ on the extension card. Your settings are kept.
+1. When a new version is out, the icon shows **NEW** and the popup shows a bar with a **Download** button (the extension checks GitHub on its own since 4.5).
+2. Unzip the package **into the same folder**, replacing the files.
+3. That's it – since 4.7 the extension notices the new files and **reloads itself** within half a minute. Your settings are kept.
+
+> Open YouTube tabs keep running the old version until you refresh them (F5). Versions before 4.7 need one manual reload (↻ on the extensions page).
+> Fully automatic updates (no download) are only possible for extensions from the Chrome Web Store.
 
 ---
 
@@ -102,10 +127,13 @@ YouTube changes its site often, so features can break overnight. Click **“Some
 | `filter.js` | Channel and word blocklist |
 | `dislikes.js` | Dislike display |
 | `bridge.js` | Bridge between settings and the YouTube page |
-| `background.js` | Service worker: dislikes API, “one video at a time” |
+| `background.js` | Service worker: dislikes API, “one video at a time”, update check, self-reload |
 | `popup.html` / `popup.js` | Popup and full settings page |
 | `i18n.js`, `_locales/` | Translations |
 | `styles.css` | Styles injected into YouTube |
+| `CHANGELOG.md` | What changed in each version (Polish) |
+| `docs/screenshots/` | README screenshots |
+| `.github/` | Automatic releases (Actions) and issue templates |
 
 ---
 
@@ -113,7 +141,9 @@ YouTube changes its site often, so features can break overnight. Click **“Some
 
 After making changes, double-click **`aktualizuj.bat`** – it shows the changed files, asks for a short description and pushes everything to GitHub.
 
-If you also bump `"version"` in `manifest.json`, GitHub Actions **automatically creates a new release** with a ready-to-install `.zip`.
+If you also bump `"version"` in `manifest.json`, GitHub Actions **automatically creates a new release** with a ready-to-install `.zip`. The release notes come from that version's section in [`CHANGELOG.md`](CHANGELOG.md).
+
+An extension loaded from this folder **reloads itself** within half a minute after `"version"` changes – no need to click ↻. Small fixes without a version bump still need ↻.
 
 ---
 
