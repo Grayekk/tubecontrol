@@ -10,6 +10,10 @@ Wszystkie ważniejsze zmiany w TubeControl. Format oparty na [Keep a Changelog](
 
 ## [Nieopublikowane]
 
+### Zmieniono
+- Jeden wspólny README zamiast osobnych plików PL/EN – po polsku, z krótkim streszczeniem po angielsku na końcu.
+- GIF-y w README: okienko wtyczki, wyszukiwarka ustawień, zmiana języka.
+
 ## [4.7] – 2026-12-03
 
 ### Dodano

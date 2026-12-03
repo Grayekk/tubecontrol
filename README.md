@@ -13,30 +13,22 @@ Prędkość i jakość, blokada autostartu, tryb kinowy, miniodtwarzacz, układ 
 ![Przeglądarki](https://img.shields.io/badge/Brave%20%7C%20Chrome%20%7C%20Edge-obsługiwane-2ea44f)
 ![Języki](https://img.shields.io/badge/języki-9-blueviolet)
 
-**🇵🇱 Polski** · [🇬🇧 English](README.en.md)
+[**⬇️ Pobierz najnowszą wersję**](https://github.com/Grayekk/tubecontrol/releases/latest) · [Instalacja](#-instalacja) · [Lista zmian](CHANGELOG.md) · [Zgłoś problem](https://github.com/Grayekk/tubecontrol/issues/new?template=bug_report.yml)
+
+<br>
+
+<img src="docs/gifs/popup.gif" width="300" alt="Okienko wtyczki: zmiana prędkości i przełączanie opcji">
+
+<sub>Szybkie okienko – prędkość jednym kliknięciem, zmiany działają od razu, bez odświeżania YouTube</sub>
 
 </div>
-
----
-
-## 📸 Zrzuty ekranu
-
-<p align="center">
-  <img src="docs/screenshots/popup-pl.png" width="300" alt="Okienko wtyczki">
-  &nbsp;&nbsp;
-  <img src="docs/screenshots/update-pl.png" width="300" alt="Powiadomienie o nowej wersji">
-</p>
-
-<p align="center"><img src="docs/screenshots/settings-pl.png" width="900" alt="Pełny panel ustawień"></p>
-
-<p align="center"><sub>Od lewej: szybkie okienko · powiadomienie o nowej wersji · pełny panel ustawień z wyszukiwarką</sub></p>
 
 ---
 
 ## ✨ Funkcje
 
 ### ▶️ Odtwarzanie
-- **Domyślna prędkość** – każdy film startuje z wybraną prędkością (szybkie przyciski w okienku wtyczki).
+- **Domyślna prędkość** – każdy film startuje z wybraną prędkością (szybkie przyciski w okienku).
 - **Prędkość dla kanału** – osobna prędkość dla wybranych kanałów; ma pierwszeństwo przed domyślną.
 - **Domyślna jakość** – np. zawsze 1080p, a gdy jej brak – najbliższa niższa.
 - **Blokada autostartu** – nowe filmy nie ruszają same (z wyjątkami dla playlist i autoodtwarzania).
@@ -78,6 +70,35 @@ Prędkość i jakość, blokada autostartu, tryb kinowy, miniodtwarzacz, układ 
 
 ---
 
+## 📸 Jak to wygląda
+
+### Pełny panel ustawień z wyszukiwarką
+Wpisz słowo – zostają tylko pasujące opcje.
+
+<p align="center"><img src="docs/gifs/search.gif" width="820" alt="Wyszukiwanie ustawień: czat, kolor"></p>
+
+<p align="center"><img src="docs/screenshots/settings-pl.png" width="820" alt="Pełny panel ustawień"></p>
+
+### Powiadomienie o nowej wersji i 9 języków
+
+<table align="center">
+  <tr>
+    <td align="center"><img src="docs/screenshots/update-pl.png" width="300" alt="Pasek z nową wersją"></td>
+    <td align="center"><img src="docs/gifs/lang.gif" width="300" alt="Zmiana języka: polski, angielski, niemiecki, ukraiński"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Gdy na GitHubie jest nowsza wersja</sub></td>
+    <td align="center"><sub>Język ustawisz na dole okienka</sub></td>
+  </tr>
+</table>
+
+<details>
+<summary><b>Całe okienko wtyczki (zrzut)</b></summary>
+<p align="center"><img src="docs/screenshots/popup-pl.png" width="320" alt="Całe okienko wtyczki"></p>
+</details>
+
+---
+
 ## 📦 Instalacja
 
 1. Pobierz najnowszy plik **`tubecontrol-vX.Y.zip`** z zakładki [**Releases**](https://github.com/Grayekk/tubecontrol/releases/latest) i rozpakuj go do folderu.
@@ -92,11 +113,11 @@ Prędkość i jakość, blokada autostartu, tryb kinowy, miniodtwarzacz, układ 
 > 💡 Możesz też sklonować repozytorium (`git clone https://github.com/Grayekk/tubecontrol.git`) i załadować folder bezpośrednio.
 
 ### Aktualizacja
-1. Gdy wyjdzie nowa wersja, na ikonie pojawi się **NEW**, a w okienku pasek z przyciskiem **Pobierz** (wtyczka sprawdza GitHub sama, od wersji 4.5).
+1. Gdy wyjdzie nowa wersja, na ikonie pojawi się **NEW**, a w okienku pasek z przyciskiem **Pobierz**.
 2. Rozpakuj pobraną paczkę **do tego samego folderu** i podmień pliki.
-3. To wszystko – od wersji 4.7 wtyczka zauważy nowe pliki i **przeładuje się sama** w ciągu pół minuty. Ustawienia zostają zachowane.
+3. To wszystko – wtyczka zauważy nowe pliki i **przeładuje się sama** w ciągu pół minuty. Ustawienia zostają zachowane.
 
-> Otwarte karty YouTube działają na starej wersji do odświeżenia (F5). Wersje sprzed 4.7 trzeba jednorazowo przeładować ręcznie (↻ na stronie rozszerzeń).
+> Otwarte karty YouTube działają na starej wersji do odświeżenia (F5). Wersje starsze niż 4.7 trzeba jednorazowo przeładować ręcznie (↻ na stronie rozszerzeń).
 > W pełni automatyczna aktualizacja (bez pobierania) jest możliwa tylko dla wtyczek ze sklepu Chrome Web Store.
 
 ---
@@ -132,7 +153,7 @@ YouTube często zmienia swoją stronę, więc funkcje mogą nagle przestać dzia
 | `i18n.js`, `_locales/` | Tłumaczenia |
 | `styles.css` | Style wstrzykiwane na YouTube |
 | `CHANGELOG.md` | Lista zmian w kolejnych wersjach |
-| `docs/screenshots/` | Zrzuty ekranu do README |
+| `docs/` | Zrzuty ekranu i GIF-y do tego opisu |
 | `.github/` | Automatyczne wydania (Actions) i szablony zgłoszeń |
 
 ---
@@ -145,6 +166,27 @@ Gdy dodatkowo podbijesz `"version"` w `manifest.json`, GitHub Actions **samo utw
 Opis wydania jest brany z sekcji o tym numerze w [`CHANGELOG.md`](CHANGELOG.md) – dopisuj tam zmiany na bieżąco w sekcji „Nieopublikowane”.
 
 Wtyczka wgrana z tego folderu **przeładuje się u Ciebie sama** w ciągu pół minuty od zmiany `"version"` – nie trzeba klikać ↻. Drobne poprawki bez zmiany wersji nadal wymagają ↻.
+
+---
+
+<details>
+<summary><b>🇬🇧 In English</b></summary>
+
+<br>
+
+**TubeControl** is a lightweight YouTube extension for Brave, Chrome and Edge (Manifest V3). The interface is available in 9 languages, including English – pick it at the bottom of the popup.
+
+**Features:** default and per-channel speed, default quality, autoplay blocking, pause on tab switch, one video at a time, always/enlarged theater mode, mini player, Twitch-style live layout, dislikes (Return YouTube Dislike), newest comments first, exact upload date, channel and keyword blocklist, hiding Shorts and other elements, custom YouTube colors, grid layout, settings export/import, update notifications and self-reload.
+
+**Install:** download `tubecontrol-vX.Y.zip` from [Releases](https://github.com/Grayekk/tubecontrol/releases/latest), unzip it, open `brave://extensions` / `chrome://extensions` / `edge://extensions`, turn on **Developer mode** and click **Load unpacked**.
+
+**Update:** when the icon shows **NEW**, click **Download** in the popup and unzip the package into the same folder – the extension reloads itself within half a minute.
+
+**Privacy:** no data is collected. The only external requests are dislike counts (video ID only, when enabled) and a version check on GitHub every few hours.
+
+**Something broken?** Click **“Something broken? Report a problem”** in the popup or [open an issue](https://github.com/Grayekk/tubecontrol/issues/new?template=bug_report.yml) – English is fine.
+
+</details>
 
 ---
 
