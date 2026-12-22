@@ -105,7 +105,10 @@ TC_I18N.apply(LANG);
 })();
 
 // tryb pełnego okna: osobne okno / karta ustawień / import
-const isFull = /view=full/.test(location.search) || /import/.test(location.hash) || window.innerWidth > 500;
+// (view=popup z manifestu = zawsze małe okienko, niezależnie od szerokości, jaką poda przeglądarka)
+const isFull = !/view=popup/.test(location.search) &&
+  (/view=full/.test(location.search) || /import/.test(location.hash) || window.innerWidth > 500);
+const IS_FIREFOX = chrome.runtime.getURL('').startsWith('moz-extension:');
 if (isFull) document.body.classList.add('full');
 const PRESETS = [1, 1.25, 1.5, 1.75, 2, 2.5, 3];
 const CH_SPEEDS = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 3];
@@ -974,7 +977,8 @@ setTimeout(() => document.querySelectorAll('input[type=range]').forEach(paintRan
   const brand = brands.length ? brands.map(b => b.brand + ' ' + b.version).join(', ') : '';
   const chromeVer = (navigator.userAgent.match(/Chrome\/([\d.]+)/) || [])[1] || '';
   const os = (ua && ua.platform) || navigator.platform || '';
-  const browser = [brand || (navigator.brave ? 'Brave' : ''), chromeVer && 'Chromium ' + chromeVer, os].filter(Boolean).join(' / ');
+  const ffVer = (navigator.userAgent.match(/Firefox\/([\d.]+)/) || [])[1] || '';
+  const browser = [brand || (navigator.brave ? 'Brave' : ''), chromeVer && 'Chromium ' + chromeVer, ffVer && 'Firefox ' + ffVer, os].filter(Boolean).join(' / ');
   const p = new URLSearchParams({
     template: 'bug_report.yml',
     version: chrome.runtime.getManifest().version,
@@ -1022,6 +1026,8 @@ setTimeout(() => document.querySelectorAll('input[type=range]').forEach(paintRan
       res(r);
     });
   });
+  // Firefox nie pozwala wtyczkom otwierać swoich stron about:, więc tam przycisku nie ma
+  document.getElementById('updExt').hidden = IS_FIREFOX;
   document.getElementById('updExt').addEventListener('click', () => {
     chrome.tabs.create({ url: 'chrome://extensions/?id=' + chrome.runtime.id });
   });

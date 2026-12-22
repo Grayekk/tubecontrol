@@ -2,6 +2,11 @@
 (() => {
   'use strict';
 
+  // Firefox po przeładowaniu wtyczki wstrzykuje skrypty także do już otwartych kart,
+  // a poprzednia kopia nadal w nich działa – druga dublowałaby przyciski i obsługę zdarzeń.
+  if (window.__tubecontrol) return;
+  Object.defineProperty(window, '__tubecontrol', { value: true });
+
   const DEFAULTS = {
     speed: 1.5,
     speedEnabled: false,

@@ -57,7 +57,7 @@ body:
     id: version
     attributes:
       label: Wersja TubeControl
-      description: Widać ją na stronie rozszerzeń (brave://extensions, chrome://extensions).
+      description: Widać ją na stronie rozszerzeń (brave://extensions, chrome://extensions, w Firefoksie about:addons).
       placeholder: "4.4"
     validations:
       required: true

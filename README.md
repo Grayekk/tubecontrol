@@ -10,7 +10,7 @@ Prędkość i jakość, blokada autostartu, tryb kinowy, miniodtwarzacz, układ 
 
 [![Wersja](https://img.shields.io/github/v/release/Grayekk/tubecontrol?label=wersja&color=ff4e45)](https://github.com/Grayekk/tubecontrol/releases/latest)
 ![Manifest V3](https://img.shields.io/badge/Manifest-V3-4285F4)
-![Przeglądarki](https://img.shields.io/badge/Brave%20%7C%20Chrome%20%7C%20Edge-obsługiwane-2ea44f)
+![Przeglądarki](https://img.shields.io/badge/Brave%20%7C%20Chrome%20%7C%20Edge%20%7C%20Firefox-obsługiwane-2ea44f)
 ![Języki](https://img.shields.io/badge/języki-9-blueviolet)
 
 [**⬇️ Pobierz najnowszą wersję**](https://github.com/Grayekk/tubecontrol/releases/latest) · [Instalacja](#-instalacja) · [Lista zmian](CHANGELOG.md) · [Zgłoś problem](https://github.com/Grayekk/tubecontrol/issues/new?template=bug_report.yml)
@@ -101,6 +101,9 @@ Wpisz słowo – zostają tylko pasujące opcje.
 
 ## 📦 Instalacja
 
+Ta sama paczka działa we wszystkich przeglądarkach.
+
+### Brave, Chrome, Edge
 1. Pobierz najnowszy plik **`tubecontrol-vX.Y.zip`** z zakładki [**Releases**](https://github.com/Grayekk/tubecontrol/releases/latest) i rozpakuj go do folderu.
 2. Otwórz stronę rozszerzeń:
    - Brave: `brave://extensions`
@@ -112,12 +115,20 @@ Wpisz słowo – zostają tylko pasujące opcje.
 
 > 💡 Możesz też sklonować repozytorium (`git clone https://github.com/Grayekk/tubecontrol.git`) i załadować folder bezpośrednio.
 
+### Firefox (128 lub nowszy)
+1. Pobierz i rozpakuj paczkę tak jak wyżej.
+2. Wpisz w pasku adresu `about:debugging#/runtime/this-firefox`.
+3. Kliknij **Tymczasowo wczytaj dodatek…** i wskaż plik `manifest.json` z rozpakowanego folderu.
+4. Gotowe – ikonę TubeControl znajdziesz pod przyciskiem rozszerzeń (puzzel) na pasku.
+
+> ⚠️ Zwykły Firefox usuwa tak wgraną wtyczkę po zamknięciu przeglądarki – po ponownym uruchomieniu powtórz kroki 2–3 (ustawienia zostają). Na stałe można zainstalować tylko wtyczkę podpisaną przez Mozillę, a TubeControl nie ma jeszcze takiego podpisu.
+
 ### Aktualizacja
 1. Gdy wyjdzie nowa wersja, na ikonie pojawi się **NEW**, a w okienku pasek z przyciskiem **Pobierz**.
 2. Rozpakuj pobraną paczkę **do tego samego folderu** i podmień pliki.
 3. To wszystko – wtyczka zauważy nowe pliki i **przeładuje się sama** w ciągu pół minuty. Ustawienia zostają zachowane.
 
-> Otwarte karty YouTube działają na starej wersji do odświeżenia (F5). Wersje starsze niż 4.7 trzeba jednorazowo przeładować ręcznie (↻ na stronie rozszerzeń).
+> Otwarte karty YouTube działają na starej wersji do odświeżenia (F5). Wersje starsze niż 4.7 trzeba jednorazowo przeładować ręcznie (↻ na stronie rozszerzeń). W Firefoksie samo-przeładowanie działa do zamknięcia przeglądarki.
 > W pełni automatyczna aktualizacja (bez pobierania) jest możliwa tylko dla wtyczek ze sklepu Chrome Web Store.
 
 ---
@@ -148,7 +159,7 @@ YouTube często zmienia swoją stronę, więc funkcje mogą nagle przestać dzia
 | `filter.js` | Czarna lista kanałów i słów |
 | `dislikes.js` | Wyświetlanie łapek w dół |
 | `bridge.js` | Most między ustawieniami a stroną YouTube |
-| `background.js` | Service worker: API łapek, „jeden film naraz”, sprawdzanie aktualizacji, samo-przeładowanie |
+| `background.js` | Tło wtyczki (service worker, w Firefoksie skrypt tła): API łapek, „jeden film naraz”, sprawdzanie aktualizacji, samo-przeładowanie |
 | `popup.html` / `popup.js` | Okienko i pełny panel ustawień |
 | `i18n.js`, `_locales/` | Tłumaczenia |
 | `styles.css` | Style wstrzykiwane na YouTube |
@@ -174,11 +185,13 @@ Wtyczka wgrana z tego folderu **przeładuje się u Ciebie sama** w ciągu pół 
 
 <br>
 
-**TubeControl** is a lightweight YouTube extension for Brave, Chrome and Edge (Manifest V3). The interface is available in 9 languages, including English – pick it at the bottom of the popup.
+**TubeControl** is a lightweight YouTube extension for Brave, Chrome, Edge and Firefox 128+ (Manifest V3). The interface is available in 9 languages, including English – pick it at the bottom of the popup.
 
 **Features:** default and per-channel speed, default quality, autoplay blocking, pause on tab switch, one video at a time, always/enlarged theater mode, mini player, Twitch-style live layout, dislikes (Return YouTube Dislike), newest comments first, exact upload date, channel and keyword blocklist, hiding Shorts and other elements, custom YouTube colors, grid layout, settings export/import, update notifications and self-reload.
 
 **Install:** download `tubecontrol-vX.Y.zip` from [Releases](https://github.com/Grayekk/tubecontrol/releases/latest), unzip it, open `brave://extensions` / `chrome://extensions` / `edge://extensions`, turn on **Developer mode** and click **Load unpacked**.
+
+**Firefox:** unzip the same package, open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on…** and pick `manifest.json`. Firefox removes temporary add-ons when it closes, so repeat this after a restart (your settings stay).
 
 **Update:** when the icon shows **NEW**, click **Download** in the popup and unzip the package into the same folder – the extension reloads itself within half a minute.
 

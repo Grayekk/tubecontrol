@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "__MSG_extName__",
-  "version": "4.7",
+  "version": "4.8",
   "description": "__MSG_extDesc__",
   "permissions": [
     "storage",
@@ -12,7 +12,7 @@
     "https://returnyoutubedislikeapi.com/*"
   ],
   "action": {
-    "default_popup": "popup.html",
+    "default_popup": "popup.html?view=popup",
     "default_title": "TubeControl",
     "default_icon": {
       "16": "icons/icon16.png",
@@ -55,9 +55,21 @@
     }
   ],
   "background": {
-    "service_worker": "background.js"
+    "service_worker": "background.js",
+    "scripts": [
+      "background.js"
+    ]
   },
-  "options_page": "popup.html",
+  "options_ui": {
+    "page": "popup.html",
+    "open_in_tab": true
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "tubecontrol@grayekk.github.io",
+      "strict_min_version": "128.0"
+    }
+  },
   "short_name": "TubeControl",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAkry37YpNA/YQVfNe38X3lWb5azYNMKCZzObFrj7YzcngB2ZxuxcmoqXKJHzPmjsj85ZTJOVqrcbDI3AK9B7izNEsFSsdsQmd7Gl5u2oluV8ePL7ChMYLNdk+XF/Yl4Xb2kL2ojybZbOlA9mUGNMzf3Lsfiqa6mYHkjzC2BTrBvqF7kOZtDd8s+gzDCtzJLTxzbf2aaV7jvLGmYtlJ2Ta59GPSQJjIEBXp8irQjO1fBNGJul4gLoayoc9HehXrQNhNT6WXFZIxPC/WgwUoxwQRl67jOd6yQFyuPs2YnE3CCzAwS2+4j4eCGmy3quln+7mGVF2PMbqUF1rVxCh/YUTUQIDAQAB",
   "default_locale": "en"

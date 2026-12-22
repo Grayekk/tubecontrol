@@ -10,6 +10,12 @@ Wszystkie ważniejsze zmiany w TubeControl. Format oparty na [Keep a Changelog](
 
 ## [Nieopublikowane]
 
+## [4.8] – 2026-12-22
+
+### Dodano
+- **Obsługa Firefoksa** (128 lub nowszy) – ta sama paczka co dla Brave, Chrome i Edge. Instrukcja w README.
+- Zgłoszenie problemu wpisuje też wersję Firefoksa.
+
 ### Zmieniono
 - Jeden wspólny README zamiast osobnych plików PL/EN – po polsku, z krótkim streszczeniem po angielsku na końcu.
 - GIF-y w README: okienko wtyczki, wyszukiwarka ustawień, zmiana języka.
@@ -56,7 +62,8 @@ Pierwsza wersja opublikowana na GitHubie. Wcześniejsze wersje (1.0–4.3) powst
 - **Kolory YouTube:** własny kolor dla każdego elementu i gotowe zestawy.
 - **Ustawienia:** szybkie okienko i pełny panel z wyszukiwarką, eksport/import, przywracanie domyślnych, 9 języków.
 
-[Nieopublikowane]: https://github.com/Grayekk/tubecontrol/compare/v4.7...HEAD
+[Nieopublikowane]: https://github.com/Grayekk/tubecontrol/compare/v4.8...HEAD
+[4.8]: https://github.com/Grayekk/tubecontrol/compare/v4.7...v4.8
 [4.7]: https://github.com/Grayekk/tubecontrol/compare/v4.6...v4.7
 [4.6]: https://github.com/Grayekk/tubecontrol/compare/v4.5...v4.6
 [4.5]: https://github.com/Grayekk/tubecontrol/compare/v4.4...v4.5
